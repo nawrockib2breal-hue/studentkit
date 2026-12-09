@@ -627,7 +627,7 @@ const grant=(sku,tpl)=>{if(sku==='bundle'){store.set('pakiet',true)}else if(tpl)
  try{const r=await fetch(UNLOCK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sid})});const d=await r.json();
   if(d.ok||['not_paid','limit','bad_session','no_template'].includes(d.error))store.set('sid',null);
   if(d.ok){grant(d.sku,d.tpl);store.set('pending',null);cvRender();toast(d.sku==='bundle'?'Dziękujemy! Pakiet Premium odblokowany.':'Dziękujemy! Styl odblokowany.')}
-  else toast(d.error==='limit'?'Ten zakup był już użyty na kilku urządzeniach. Napisz do nas: kontakt@studentkit.pl':'Nie udało się potwierdzić płatności. Odśwież stronę za chwilę albo napisz: kontakt@studentkit.pl')}
+  else toast(d.error==='limit'?'Ten zakup był już użyty na kilku urządzeniach. Napisz: studentkit.pl/pomoc':'Nie udało się potwierdzić płatności. Odśwież stronę za chwilę albo napisz: studentkit.pl/pomoc')}
  catch(e){toast('Brak połączenia. Odśwież stronę, a dostęp się odblokuje.')}})();
 
 /* ---------- ATS ---------- */

@@ -34,7 +34,7 @@ app = app.replace("window.scrollTo(0,0);", "")
 app = app.replace("let pdfMode='merge'", "let pdfMode=document.body.dataset.pdf||'merge'")
 assert "dataset.start" in app and "dataset.pdf" in app
 
-FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + f'</p><p><a href="{BASE}regulamin/">Regulamin</a> · <a href="{BASE}polityka-prywatnosci/">Polityka prywatności</a> · Kontakt: <a href="mailto:kontakt@studentkit.pl">kontakt@studentkit.pl</a></p><p>NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa · KRS 0001258594 · NIP 5273231238</p>'
+FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + f'</p><p><a href="{BASE}regulamin/">Regulamin</a> · <a href="{BASE}polityka-prywatnosci/">Polityka prywatności</a> · <a href="{BASE}pomoc/">Pomoc i kontakt</a> · <a href="mailto:kontakt@studentkit.pl">kontakt@studentkit.pl</a></p><p>NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa · KRS 0001258594 · NIP 5273231238</p>'
 app = app.replace('<footer class="band"><div class="wrap">', f'<footer class="band"><div class="wrap">{FOOT_LINKS}')
 
 SEO_CSS = "<style>.seo h2{font-size:26px;margin-top:1.2em}.seo p,.seo li{max-width:72ch}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{font-weight:600;cursor:pointer}.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}blockquote{margin:12px 0;padding:12px 16px;background:var(--grid);border-left:4px solid var(--acc)}</style>"
@@ -101,21 +101,38 @@ def shell(title, desc, path, body, extra=""):
 FIRMA = "NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa, KRS 0001258594, NIP 5273231238"
 MAIL = os.environ.get("SK_MAIL", "kontakt@studentkit.pl")
 REG = f"""<h1>Regulamin StudentKit.pl</h1><p>Obowiązuje od 9 grudnia 2026 r.</p>
-<h2>1. Usługodawca</h2><p>Serwis StudentKit.pl prowadzi {FIRMA}. Kontakt: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+<h2>1. Usługodawca</h2><p>Serwis StudentKit.pl prowadzi {FIRMA}. Kontakt: <a href="mailto:{MAIL}">{MAIL}</a> lub <a href="/pomoc/">formularz pomocy</a>.</p>
 <h2>2. Usługi bezpłatne</h2><p>Narzędzia serwisu (konwersje plików, kreator CV, generator prezentacji, kalkulatory) są bezpłatne i działają w przeglądarce użytkownika. Pliki nie są wysyłane na nasze serwery. Korzystanie nie wymaga konta.</p>
 <h2>3. Treści płatne</h2><p>Odpłatnie udostępniamy treści cyfrowe: pojedynczy szablon CV premium (2,99 zł brutto) oraz Pakiet Premium (10 zł brutto) obejmujący wszystkie szablony CV premium, szablony dodawane w przyszłości i pełny raport dopasowania CV do ogłoszenia (ATS). Płatność jest jednorazowa.</p>
 <h2>4. Płatności</h2><p>Płatności obsługuje Stripe (BLIK, karta i inne dostępne metody). Umowa zostaje zawarta z chwilą opłacenia zamówienia. Dostęp odblokowuje się w przeglądarce, w której dokonano zakupu, zaraz po płatności. Potwierdzenie płatności przesyła Stripe na podany adres e-mail.</p>
 <h2>5. Prawo odstąpienia</h2><p>Konsument może odstąpić od umowy w ciągu 14 dni. Prawo to wygasa, gdy dostarczanie treści cyfrowej rozpoczęło się za wyraźną zgodą konsumenta, wyrażoną przed płatnością, po poinformowaniu go o utracie tego prawa (art. 38 ust. 1 pkt 13 ustawy o prawach konsumenta). Zgodę wyraża się przy płatności.</p>
-<h2>6. Reklamacje</h2><p>Jeśli treść nie działa lub dostęp się nie odblokował, napisz na {MAIL}, podając datę płatności i adres e-mail z potwierdzenia. Odpowiadamy w ciągu 14 dni. Gdy problemu nie da się usunąć, zwracamy pieniądze.</p>
+<h2>6. Reklamacje</h2><p>Jeśli treść nie działa lub dostęp się nie odblokował, napisz na {MAIL} lub przez <a href="/pomoc/">formularz pomocy</a>, podając datę płatności i adres e-mail z potwierdzenia. Odpowiadamy w ciągu 14 dni. Gdy problemu nie da się usunąć, zwracamy pieniądze.</p>
 <h2>7. Zastrzeżenia</h2><p>Szablony i analiza ATS pomagają przygotować CV, ale nie gwarantują zaproszenia na rozmowę ani zatrudnienia. Wyniki kalkulatorów mają charakter poglądowy.</p>
 <h2>8. Postanowienia końcowe</h2><p>Konsument może skorzystać z pozasądowych sposobów rozwiązywania sporów, np. rzecznika konsumentów. W sprawach nieuregulowanych stosuje się prawo polskie.</p>"""
 POL = f"""<h1>Polityka prywatności</h1><p>Administratorem danych jest {FIRMA}, kontakt: <a href="mailto:{MAIL}">{MAIL}</a>.</p>
 <h2>Pliki i treść CV</h2><p>Pliki, które konwertujesz, i dane wpisane do kreatora CV są przetwarzane wyłącznie w Twojej przeglądarce i zapisywane lokalnie (localStorage). Nie wysyłamy ich na nasze serwery.</p>
 <h2>Płatności</h2><p>Przy zakupie dane płatnicze i e-mail przetwarza Stripe Payments Europe Ltd. jako dostawca płatności. My otrzymujemy informację o płatności, kwotę i e-mail, które przechowujemy przez okres wymagany przepisami podatkowymi (podstawa: art. 6 ust. 1 lit. b i c RODO).</p>
 <h2>Statystyki</h2><p>Korzystamy z Cloudflare Web Analytics, które liczy odwiedziny bez plików cookie i bez identyfikowania użytkowników.</p>
-<h2>Twoje prawa</h2><p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia i sprzeciwu oraz skargi do Prezesa UODO.</p>"""
+<h2>Formularz pomocy</h2><p>Gdy piszesz przez formularz, zapisujemy Twój e-mail, temat i treść wiadomości, żeby odpowiedzieć (art. 6 ust. 1 lit. f RODO). Przechowujemy je do 12 miesięcy od zakończenia sprawy. Dane trzyma Supabase (serwery w UE).</p><h2>Twoje prawa</h2><p>Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia i sprzeciwu oraz skargi do Prezesa UODO.</p>"""
 write("regulamin", shell("Regulamin – StudentKit.pl", "Regulamin serwisu StudentKit.pl: usługi bezpłatne, treści płatne, płatności, odstąpienie i reklamacje.", "regulamin/", REG))
 write("polityka-prywatnosci", shell("Polityka prywatności – StudentKit.pl", "Jak StudentKit.pl przetwarza dane: pliki zostają w przeglądarce, płatności obsługuje Stripe.", "polityka-prywatnosci/", POL))
+
+POMOC = """<h1>Pomoc i kontakt</h1><p>Napisz, jeśli płatność nie odblokowała szablonu, coś nie działa albo masz pomysł na nowe narzędzie. Odpowiadamy e-mailem, zwykle w ciągu 1–2 dni roboczych.</p>
+<details><summary>Zapłaciłem, a szablon nadal ma znak „Podgląd”</summary><p>Otwórz StudentKit.pl w tej samej przeglądarce, w której płaciłeś, i odśwież stronę. Jeśli to nie pomoże, napisz poniżej i podaj e-mail z potwierdzenia Stripe.</p></details>
+<details><summary>Czy mogę użyć zakupu na telefonie i komputerze?</summary><p>Tak, napisz do nas z e-mailem z potwierdzenia, a wyślemy link odblokowujący na drugie urządzenie.</p></details>
+<details><summary>Jak dostać zwrot?</summary><p>Jeśli szablon nie działa i nie umiemy tego naprawić, zwracamy pieniądze. Szczegóły w <a href="/regulamin/">regulaminie</a>.</p></details>
+<form id="sup" style="display:grid;gap:12px;max-width:560px;margin-top:24px">
+<label>Twój e-mail<br><input type="email" name="email" required maxlength="200" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"></label>
+<label>Temat<br><select name="topic" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="platnosc">Płatność lub odblokowanie</option><option value="szablon">Szablon CV lub prezentacji</option><option value="narzedzie">Narzędzie nie działa</option><option value="pomysl">Pomysł na nową funkcję</option><option value="inne">Inne</option></select></label>
+<label>Wiadomość<br><textarea name="message" required minlength="10" maxlength="4000" rows="6" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit"></textarea></label>
+<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p class="small" style="color:var(--mute);margin:0">Wysyłając, zgadzasz się na przetwarzanie e-maila i treści wiadomości w celu odpowiedzi (<a href="/polityka-prywatnosci/">polityka prywatności</a>).</p>
+<button type="submit" style="padding:14px 20px;border:0;border-radius:12px;background:#2453ff;color:#fff;font:600 16px inherit;cursor:pointer;justify-self:start">Wyślij wiadomość</button>
+<p id="supMsg" role="status" style="margin:0;font-weight:600"></p></form>
+<script>document.getElementById('sup').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('supMsg'),btn=f.querySelector('button');btn.disabled=true;m.textContent='Wysyłam…';
+try{const r=await fetch('https://wkjtsvtgjlasolphncwg.supabase.co/functions/v1/studentkit-support',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,topic:f.topic.value,message:f.message.value,website:f.website.value,page:document.referrer})});const d=await r.json();
+if(d.ok){f.reset();m.textContent='Dziękujemy! Odpowiemy na podany e-mail.'}else m.textContent=d.error==='email'?'Sprawdź adres e-mail.':d.error==='short'?'Napisz trochę więcej (min. 10 znaków).':d.error==='limit'?'Za dużo wiadomości. Spróbuj za godzinę.':'Nie udało się wysłać. Spróbuj ponownie.'}catch(_){m.textContent='Brak połączenia. Spróbuj ponownie.'}btn.disabled=false});</script>"""
+write("pomoc", shell("Pomoc i kontakt – StudentKit.pl", "Napisz do StudentKit.pl: płatności, odblokowanie szablonów, błędy narzędzi i pomysły.", "pomoc/", POMOC))
 
 TOOL_BY = {t["slug"]: t for t in TOOLS}
 for a in ARTICLES:
