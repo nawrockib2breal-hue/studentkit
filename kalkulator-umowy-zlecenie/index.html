@@ -465,7 +465,7 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const zl=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+const zl=n=>(n||0).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
 const eur=n=>n.toLocaleString('pl-PL',{maximumFractionDigits:0})+' €';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sk_'+k,JSON.stringify(v))}catch{}}};
 const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
