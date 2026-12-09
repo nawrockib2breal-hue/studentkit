@@ -16,7 +16,7 @@ VIEW_SLUG = {"pdf": "polacz-pdf", "obrazy": "kompresja-zdjec", "zdjecie": "zdjec
 # --- statyczna nawigacja i kafle (linki widoczne dla Google) ---
 TOOLS_JS = re.search(r"const TOOLS=(\[.*?\]);", src).group(1)
 tools_list = json.loads(TOOLS_JS.replace("'", '"'))
-nav = "".join(f'<a href="{BASE}{VIEW_SLUG[t[0]]}/" data-v="{t[0]}">{t[2]}</a>' for t in tools_list) + f'<a href="{BASE}poradnik/" data-v="poradnik">Poradnik</a>'
+nav = "".join(f'<a href="{BASE}{VIEW_SLUG[t[0]]}/" data-v="{t[0]}">{t[2]}</a>' for t in tools_list) + f'<a href="{BASE}poradnik/" data-v="poradnik">Poradnik</a><a href="{BASE}cennik/" data-v="cennik" class="navpro">Premium</a>'
 ICON = {"polacz-pdf":"PDF","podziel-pdf":"PDF","jpg-na-pdf":"JPG","pdf-na-jpg":"JPG","kompresja-pdf":"MB","kompresja-zdjec":"IMG","heic-na-jpg":"HEIC","zdjecie-do-legitymacji":"35×45","generator-cv":"CV","szablony-cv":"CV","generator-prezentacji":"PPT","kalkulator-umowy-zlecenie":"ZŁ","kalkulator-erasmus":"€","kalkulator-sredniej":"4,5","generator-bibliografii":"APA","licznik-znakow":"ABC","word-na-pdf":"DOC","pdf-na-word":"DOC"}
 PRIO = ["szablony-cv","generator-prezentacji","generator-cv"]
 TILES = sorted(TOOLS, key=lambda x: (PRIO.index(x["slug"]) if x["slug"] in PRIO else 9))
@@ -36,7 +36,7 @@ app = app.replace("window.scrollTo(0,0);", "")
 app = app.replace("let pdfMode='merge'", "let pdfMode=document.body.dataset.pdf||'merge'")
 assert "dataset.start" in app and "dataset.pdf" in app
 
-FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + f'</p><p><a href="{BASE}regulamin/">Regulamin</a> · <a href="{BASE}polityka-prywatnosci/">Polityka prywatności</a> · <a href="{BASE}pomoc/">Pomoc i kontakt</a> · <a href="mailto:kontakt@studentkit.pl">kontakt@studentkit.pl</a></p><p>NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa · KRS 0001258594 · NIP 5273231238</p>'
+FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + f'</p><p><a href="{BASE}regulamin/">Regulamin</a> · <a href="{BASE}polityka-prywatnosci/">Polityka prywatności</a> · <a href="{BASE}cennik/">Cennik</a> · <a href="{BASE}pomoc/">Pomoc i kontakt</a> · <a href="mailto:kontakt@studentkit.pl">kontakt@studentkit.pl</a></p><p>NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa · KRS 0001258594 · NIP 5273231238</p>'
 app = app.replace('<footer class="band"><div class="wrap">', f'<footer class="band"><div class="wrap">{FOOT_LINKS}')
 
 SEO_CSS = "<style>.seo h2{font-size:26px;margin-top:1.2em}.seo p,.seo li{max-width:72ch}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{font-weight:600;cursor:pointer}.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}blockquote{margin:12px 0;padding:12px 16px;background:var(--grid);border-left:4px solid var(--acc)}</style>"
@@ -135,6 +135,67 @@ POMOC = """<h1>Pomoc i kontakt</h1><p>Napisz, jeśli płatność nie odblokował
 try{const r=await fetch('https://wkjtsvtgjlasolphncwg.supabase.co/functions/v1/studentkit-support',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.email.value,topic:f.topic.value,message:f.message.value,website:f.website.value,page:document.referrer})});const d=await r.json();
 if(d.ok){f.reset();m.textContent='Dziękujemy! Odpowiemy na podany e-mail.'}else m.textContent=d.error==='email'?'Sprawdź adres e-mail.':d.error==='short'?'Napisz trochę więcej (min. 10 znaków).':d.error==='limit'?'Za dużo wiadomości. Spróbuj za godzinę.':'Nie udało się wysłać. Spróbuj ponownie.'}catch(_){m.textContent='Brak połączenia. Spróbuj ponownie.'}btn.disabled=false});</script>"""
 write("pomoc", shell("Pomoc i kontakt – StudentKit.pl", "Napisz do StudentKit.pl: płatności, odblokowanie szablonów, błędy narzędzi i pomysły.", "pomoc/", POMOC))
+
+# --- cennik (styl: ciemny, 3 plany, wyróżniony środek) ---
+PAY_PAKIET = "https://buy.stripe.com/aFaaEX9U59NYdFk1mRaVa01"
+CEN = f"""<style>
+main.seo{{background:#0b0f1c;color:#e8ecff;padding-bottom:60px}}main.seo .wrap{{max-width:1120px}}
+.cz-h{{text-align:center;margin:10px 0 6px;font-size:clamp(34px,5vw,56px);letter-spacing:-.02em;color:#fff}}
+.cz-sub{{text-align:center;color:#a6afd0;max-width:60ch;margin:0 auto 34px}}
+.cz{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}}@media(max-width:880px){{.cz{{grid-template-columns:1fr}}.cz .best{{order:-1}}}}
+.pl{{position:relative;border-radius:22px;padding:24px;background:#141a2e;border:1px solid #252d4a}}
+.pl h3{{margin:0;font-size:28px;color:#fff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}}.pl .for{{color:#a6afd0;font-size:14px;margin:4px 0 16px}}
+.pl .pr{{font-size:44px;font-weight:800;color:#fff;letter-spacing:-.02em}}.pl .pr small{{font-size:15px;font-weight:500;color:#a6afd0}}.pl .pr s{{font-size:22px;color:#6f7899;font-weight:600;margin-right:6px}}
+.pl .cta{{display:flex;justify-content:center;align-items:center;gap:8px;margin:16px 0 18px;padding:14px;border-radius:14px;background:#fff;color:#0b0f1c;font-weight:700;text-decoration:none}}
+.pl .save{{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#ff3d7f;color:#fff}}
+.pl ul{{list-style:none;padding:0;margin:0}}.pl li{{display:flex;gap:10px;padding:7px 0;font-size:15px;color:#dfe4ff;border-top:1px solid #222a45}}.pl li:first-child{{border-top:0}}
+.pl li i{{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:#2a3355;color:#9fb0ff}}.pl li.no{{color:#6f7899}}.pl li.no i{{background:none;color:#4b5375}}
+.pl .grp{{color:#8d97bd;font-size:13px;margin:16px 0 4px}}
+.best{{background:linear-gradient(160deg,#2453ff 0%,#5b3dff 55%,#141a2e 100%);border:0;box-shadow:0 0 0 1.5px #7e95ff,0 20px 60px rgba(36,83,255,.45)}}
+.best .tag{{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#d7ff3a;color:#0b0f1c}}.best .for,.best .pr small{{color:#dbe2ff}}.best li{{border-color:rgba(255,255,255,.14)}}.best li i{{background:#d7ff3a;color:#0b0f1c}}
+.best .cta{{background:#d7ff3a}}
+.cz-why{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}}@media(max-width:880px){{.cz-why{{grid-template-columns:1fr}}}}
+.cz-why div{{background:#141a2e;border:1px solid #252d4a;border-radius:16px;padding:18px}}.cz-why b{{color:#fff;display:block;margin-bottom:4px}}.cz-why p{{margin:0;color:#a6afd0;font-size:14px}}
+main.seo h2{{color:#fff}}main.seo details{{border-color:#252d4a}}main.seo a{{color:#9fb0ff}}main.seo .pl a.cta{{color:#0b0f1c}}
+.cz-note{{color:#6f7899;font-size:13px;text-align:center;margin:18px auto 0;max-width:none}}
+</style>
+<h1 class="cz-h">Jedno CV może zmienić Twoje lato</h1>
+<p class="cz-sub">Wszystkie narzędzia są darmowe na zawsze. Premium dodaje style, które wyróżniają Cię wśród setek aplikacji, i AI, które sprawdzi CV jak rekruter.</p>
+<div class="cz">
+<div class="pl"><h3>Free</h3><div class="for">Na co dzień na studiach</div><div class="pr">0 zł <small>na zawsze</small></div>
+<a class="cta" href="{BASE}generator-cv/">Zacznij za darmo</a>
+<div class="grp">W planie</div><ul>
+<li><i>✓</i>Wszystkie narzędzia PDF, zdjęcia, HEIC</li><li><i>✓</i>Kreator CV i 15 klasycznych szablonów</li><li><i>✓</i>Generator prezentacji, 11 palet</li><li><i>✓</i>Kalkulatory: zlecenie, Erasmus, średnia</li><li><i>✓</i>Wynik ATS i 3 brakujące słowa</li>
+<li class="no"><i>✕</i>Style premium (Temida, Eskulap, Cyberpunk…)</li><li class="no"><i>✕</i>Pełny raport ATS</li><li class="no"><i>✕</i>Recenzja CV przez AI</li></ul></div>
+
+<div class="pl best"><h3>Pakiet Premium <span class="tag">Najlepsza wartość</span></h3><div class="for">Gdy szukasz praktyk lub pracy</div>
+<div class="pr"><s>17,94 zł</s>10 zł <small>jednorazowo</small></div>
+<a class="cta" href="{PAY_PAKIET}" rel="nofollow">Kup Pakiet <span class="save">−44% · oszczędzasz 7,94 zł</span></a>
+<div class="grp">Wszystko z Free oraz</div><ul>
+<li><i>✓</i><span><b>Recenzja CV przez AI</b> – ocena 0–100, poprawki i lepsze sformułowania, do 15 dziennie</span></li>
+<li><i>✓</i><span><b>Pełny raport ATS</b> – wszystkie brakujące słowa z ogłoszenia</span></li>
+<li><i>✓</i><span><b>Wszystkie 6 stylów premium</b> pod kierunek: prawo, medycyna, IT, finanse, media, pedagogika</span></li>
+<li><i>✓</i><span><b>Nowe style w cenie</b> – dodajemy je co miesiąc</span></li>
+<li><i>✓</i>CV bez znaku „Podgląd”, gotowe do wysłania</li>
+<li><i>✓</i>Płatność raz, bez subskrypcji</li></ul></div>
+
+<div class="pl"><h3>Jeden styl</h3><div class="for">Gdy wiesz, czego chcesz</div><div class="pr">2,99 zł <small>za styl</small></div>
+<a class="cta" href="{BASE}szablony-cv/">Wybierz styl</a>
+<div class="grp">Wszystko z Free oraz</div><ul>
+<li><i>✓</i>1 wybrany styl premium na zawsze</li><li><i>✓</i>CV bez znaku „Podgląd”</li>
+<li class="no"><i>✕</i>Pozostałe style premium</li><li class="no"><i>✕</i>Pełny raport ATS</li><li class="no"><i>✕</i>Recenzja CV przez AI</li></ul></div>
+</div>
+<p class="cz-note">Cena 17,94 zł to 6 stylów premium kupowanych osobno po 2,99 zł. Płatność BLIK lub kartą przez Stripe. Dostęp od razu, w przeglądarce, w której płacisz. <a href="{BASE}regulamin/">Regulamin</a></p>
+<div class="cz-why">
+<div><b>7 sekund</b><p>Tyle zwykle rekruter poświęca na pierwsze spojrzenie na CV. Czytelny układ i mocne punkty robią różnicę.</p></div>
+<div><b>Filtr ATS</b><p>Wiele firm wstępnie sortuje CV automatycznie. Raport pokaże słowa z ogłoszenia, których Ci brakuje.</p></div>
+<div><b>Twoje dane zostają u Ciebie</b><p>CV tworzysz w przeglądarce. Do AI trafia tylko treść CV, bez e-maila i telefonu, i nie jest zapisywana.</p></div>
+</div>
+<h2>Pytania</h2>
+<details><summary>Czy to subskrypcja?</summary><p>Nie. Płacisz raz i dostęp zostaje w Twojej przeglądarce.</p></details>
+<details><summary>Czy AI napisze CV za mnie?</summary><p>AI ocenia Twoje CV i proponuje lepsze sformułowania. Nie dopisuje doświadczenia, którego nie masz – miejsca na liczby oznacza jako [uzupełnij].</p></details>
+<details><summary>Czy premium gwarantuje pracę?</summary><p>Nie. Pomaga przygotować lepsze CV, ale decyzję podejmuje pracodawca.</p></details>"""
+write("cennik", shell("Cennik i Pakiet Premium – StudentKit.pl", "Darmowe narzędzia na zawsze. Pakiet Premium za 10 zł: recenzja CV przez AI, pełny raport ATS i wszystkie style CV premium.", "cennik/", CEN))
 
 TOOL_BY = {t["slug"]: t for t in TOOLS}
 for a in ARTICLES:

@@ -51,6 +51,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .logo{flex:none;display:flex;align-items:center;gap:0;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);white-space:nowrap}.logo img{flex:none;border-radius:8px;margin-right:9px}.logo b{color:var(--acc)}
 .nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:8px;mask-image:linear-gradient(90deg,#000 92%,transparent)}.nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
 .nav a.on{background:var(--ink);color:var(--bg)}
+.nav a.navpro{background:linear-gradient(120deg,#2453ff,#5b3dff);color:#fff!important;border-radius:999px;padding-left:14px;padding-right:14px}
 </style>
 <header class="top"><div class="wrap"><a class="logo" href="#start">Student<b>Kit</b>.pl</a><nav class="nav" id="nav"></nav></div></header>
 
@@ -254,6 +255,11 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 .paper.locked{position:relative}.paper.locked::after{content:"PODGLĄD · PREMIUM";position:absolute;inset:0;display:grid;place-items:center;font:800 3.2em/1 Overpass,sans-serif;letter-spacing:.1em;color:rgba(14,26,58,.13);transform:rotate(-28deg);pointer-events:none;white-space:nowrap}
 #paywall{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(14,26,58,.6);backdrop-filter:blur(4px);padding:16px}#paywall .box{background:var(--card);color:var(--ink);border-radius:22px;padding:28px;width:min(460px,100%);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 #paywall h3{font-size:24px}#paywall .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:12px;padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit}#paywall .opt b{font-size:20px;white-space:nowrap;flex-shrink:0}#paywall .opt span{min-width:0}#paywall .opt.best{border-color:#2453ff;background:color-mix(in srgb,#2453ff 7%,var(--card))}#paywall .opt small{display:block;color:var(--mute);font-size:13px}
+#paywall .box{background:#0b0f1c;color:#e8ecff;border:1px solid #252d4a}#paywall h3{color:#fff}#paywall .pwsub{color:#a6afd0;margin:.4em 0 0;font-size:15px}
+#paywall .opt{background:#141a2e;border:1px solid #252d4a;color:#e8ecff;align-items:flex-start}#paywall .opt small{color:#a6afd0;line-height:1.6;margin-top:4px}#paywall .pwn{font-size:17px;color:#fff;display:flex;gap:6px;flex-wrap:wrap;align-items:center}#paywall .pwn em{font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#d7ff3a;color:#0b0f1c}
+#paywall .opt.best{background:linear-gradient(160deg,#2453ff,#5b3dff 70%);border:0;box-shadow:0 0 0 1.5px #7e95ff,0 14px 40px rgba(36,83,255,.45)}#paywall .opt.best small{color:#e3e8ff}
+#paywall .pwp{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0}#paywall .pwp s{color:#b9c3ff;font-size:13px}#paywall .pwp b{font-size:22px;color:#fff}#paywall .sv{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:#ff3d7f;color:#fff}
+#paywall a{color:#9fb0ff}#paywall .btn.alt{background:transparent;color:#e8ecff;border-color:#252d4a}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:96;background:#0e1a3a;color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 
 @media(max-width:900px){.cvwrap{grid-template-columns:minmax(0,1fr)}.paper{font-size:clamp(6px,1.9vw,12px)!important}}
@@ -470,10 +476,10 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 @keyframes cpop{from{transform:scale(.6)}to{transform:scale(1)}}
 </style>
 <div id="conv" hidden><div class="box"><div class="row2"><div class="doc"><b id="cvFrom">PDF</b></div><div class="trk"><i></i><i></i><i></i><i></i><i></i></div><div class="doc out"><b id="cvTo">DOC</b></div></div><p id="cvMsg">Konwertuję…</p><small>Plik nie opuszcza Twojego urządzenia</small></div></div>
-<div id="paywall" hidden><div class="box"><h3>Odblokuj styl premium</h3><p class="mute" style="margin:.4em 0 0">Pobierzesz CV bez znaku „Podgląd”. Płatność BLIK lub kartą przez Stripe. <a href="/regulamin/" target="_blank">Regulamin</a></p>
-<button class="opt" id="pwOne"><span>Ten szablon<small id="pwName"></small></span><b>2,99 zł</b></button>
-<button class="opt best" id="pwAll"><span>Pakiet Premium<small>Wszystkie style CV premium, nowe szablony, pełny raport ATS i recenzja CV przez AI</small></span><b>10 zł</b></button>
-<div class="row" style="justify-content:flex-end"><button class="btn alt" id="pwClose">Nie teraz</button></div></div></div>
+<div id="paywall" hidden><div class="box"><h3>Odblokuj premium</h3><p class="pwsub">Pobierzesz CV bez znaku „Podgląd”. BLIK lub karta, dostęp od razu.</p>
+<button class="opt best" id="pwAll"><span class="pwt"><b class="pwn">Pakiet Premium <em>Najlepsza wartość</em></b><small>✓ Recenzja CV przez AI (do 15 dziennie)<br>✓ Pełny raport ATS z ogłoszenia<br>✓ Wszystkie 6 stylów premium + nowe co miesiąc</small></span><span class="pwp"><s>17,94 zł</s><b>10 zł</b><em class="sv">−44%</em></span></button>
+<button class="opt" id="pwOne"><span class="pwt"><b class="pwn">Tylko ten styl</b><small id="pwName"></small></span><span class="pwp"><b>2,99 zł</b></span></button>
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:14px"><a href="/cennik/" class="small">Porównaj plany</a><span><a href="/regulamin/" target="_blank" class="small" style="margin-right:12px">Regulamin</a><button class="btn alt" id="pwClose">Nie teraz</button></span></div></div></div></div>
 <style>footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}</style>
 <footer class="band"><div class="wrap">StudentKit.pl: darmowe narzędzia dla studentów. Pliki są przetwarzane lokalnie w przeglądarce. Kalkulatory mają charakter poglądowy i nie zastępują porady księgowej ani informacji z uczelni.</div></footer>
 
