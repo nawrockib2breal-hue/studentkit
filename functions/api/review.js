@@ -1,7 +1,13 @@
 // Cloudflare Pages Function: recenzja CV przez Workers AI (binding "AI").
 // Dostęp tylko dla Pakietu Premium: sesję sprawdza funkcja Supabase studentkit-unlock (mode: "review").
 const UNLOCK = "https://wkjtsvtgjlasolphncwg.supabase.co/functions/v1/studentkit-unlock";
-const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"];
+const MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/qwen/qwen3-30b-a3b-fp8"];
+const SCHEMA = { type: "object", properties: {
+  ocena: { type: "integer" }, werdykt: { type: "string" },
+  mocne: { type: "array", items: { type: "string" } }, poprawki: { type: "array", items: { type: "string" } },
+  brakujace_slowa: { type: "array", items: { type: "string" } },
+  przepisane: { type: "array", items: { type: "object", properties: { przed: { type: "string" }, po: { type: "string" } }, required: ["przed", "po"] } } },
+  required: ["ocena", "werdykt", "mocne", "poprawki", "brakujace_slowa", "przepisane"] };
 
 const SYSTEM = `Jesteś doświadczonym rekruterem w Polsce i ekspertem od systemów ATS. Oceniasz CV studentów i absolwentów.
 Zasady:
@@ -43,8 +49,9 @@ export async function onRequestPost({ request, env }) {
   const dbg = [];
   for (const model of MODELS) {
     try {
-      const r = await env.AI.run(model, { messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }], max_tokens: 1200, temperature: 0.3 });
-      const data = parseJSON(r?.response ?? r);
+      const r = await env.AI.run(model, { messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }], max_tokens: 1400, temperature: 0.2, response_format: { type: "json_schema", json_schema: SCHEMA } });
+      const raw = r?.response ?? r?.choices?.[0]?.message?.content ?? r;
+      const data = parseJSON(raw);
       if (data && typeof data.ocena !== "undefined") return j({ ok: true, review: data, left: qd.left, model });
       dbg.push(model + " raw: " + JSON.stringify(r).slice(0, 400));
     } catch (e) { dbg.push(model + " err: " + String(e).slice(0, 300)); }
