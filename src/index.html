@@ -10,9 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: rzeczowy, studencki, szybki. IDEA: zeszyt w kratkę + legitymacja studencka.
-   PICTURE: siatka kafli-narzędzi, każde narzędzie działa od razu. COLOUR: biel, granat #13242e, czerwień #d4213d.
+   PICTURE: siatka kafli-narzędzi, każde narzędzie działa od razu. COLOUR: biel, granat #0e1a3a, kobalt #2453ff, żółty #ffd166.
    TYPE: Overpass 800/400. LAYOUT: pasek nawigacji, widok narzędzia w jednej kolumnie, panel wyniku obok. */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#0f1a20);--card:light-dark(#fff,#16252d);--ink:light-dark(#13242e,#e8eef0);--mute:light-dark(#5a6b74,#9fb2bb);--line:light-dark(#dfe5e8,#29404b);--acc:#d4213d;--acc2:light-dark(#1f6f8b,#6cc3e0);--grid:light-dark(#eef2f4,#13222a)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f9ff,#0b1430);--card:light-dark(#fff,#121f45);--ink:light-dark(#0e1a3a,#e8edff);--mute:light-dark(#56627f,#a3b0d6);--line:light-dark(#dde3f2,#263866);--acc:light-dark(#2453ff,#5b7cff);--acc2:light-dark(#1d4ed8,#8fb0ff);--grid:light-dark(#edf1fb,#101c40);--navy:#0e1a3a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
@@ -48,8 +48,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 <style>
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);white-space:nowrap}.logo img{flex:none;border-radius:8px}.logo b{color:var(--acc)}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+.logo{flex:none;display:flex;align-items:center;gap:0;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);white-space:nowrap}.logo img{flex:none;border-radius:8px;margin-right:9px}.logo b{color:var(--acc)}
+.nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:8px;mask-image:linear-gradient(90deg,#000 92%,transparent)}.nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
 .nav a.on{background:var(--ink);color:var(--bg)}
 </style>
 <header class="top"><div class="wrap"><a class="logo" href="#start">Student<b>Kit</b>.pl</a><nav class="nav" id="nav"></nav></div></header>
@@ -57,11 +57,11 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 <main>
 <!-- START -->
 <style>
-.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.hero{background:var(--navy) radial-gradient(circle at 92% 0%,rgba(36,83,255,.55),transparent 45%) no-repeat;color:#fff}.hero h1{color:#fff}.hero .mute{color:#b8c4e6}.hero .tile{background:#fff;color:#0e1a3a;border-color:transparent}.hero .tile p{color:#56627f}.hero .tile i{background:#0e1a3a;color:#fff}.hero .tile:hover{border-color:#ffd166}.hero .uni{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.45);color:#fff}.hero .uni .mute{color:#b8c4e6}.hero .uni.on,.dragall .hero .uni{border-color:#ffd166;background:rgba(255,209,102,.1)}.hero .uniAct{color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:26px}
 .tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .15s}
 .tile:hover{transform:translateY(-3px);border-color:var(--acc)}
-.tile i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;margin-bottom:10px}
+.tile i{display:inline-grid;place-items:center;min-width:44px;padding:0 8px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;margin-bottom:10px}
 .tile p{margin:4px 0 0;color:var(--mute);font-size:14px}
 </style>
 <section class="view band hero" id="v-start"><div class="wrap">

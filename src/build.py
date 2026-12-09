@@ -17,7 +17,8 @@ VIEW_SLUG = {"pdf": "polacz-pdf", "obrazy": "kompresja-zdjec", "zdjecie": "zdjec
 TOOLS_JS = re.search(r"const TOOLS=(\[.*?\]);", src).group(1)
 tools_list = json.loads(TOOLS_JS.replace("'", '"'))
 nav = "".join(f'<a href="{BASE}{VIEW_SLUG[t[0]]}/" data-v="{t[0]}">{t[2]}</a>' for t in tools_list) + f'<a href="{BASE}poradnik/" data-v="poradnik">Poradnik</a>'
-tiles = "".join(f'<a class="tile" href="{BASE}{x["slug"]}/"><i>{E(x["nav"][:5])}</i><h3>{E(x["h1"].split(" – ")[0].split(":")[0])}</h3><p>{E(x["desc"].split(".")[0])}.</p></a>' for x in TOOLS)
+ICON = {"polacz-pdf":"PDF","podziel-pdf":"PDF","jpg-na-pdf":"JPG","pdf-na-jpg":"JPG","kompresja-pdf":"MB","kompresja-zdjec":"IMG","heic-na-jpg":"HEIC","zdjecie-do-legitymacji":"35×45","generator-cv":"CV","szablony-cv":"CV","generator-prezentacji":"PPT","kalkulator-umowy-zlecenie":"ZŁ","kalkulator-erasmus":"€","kalkulator-sredniej":"4,5","generator-bibliografii":"APA","licznik-znakow":"ABC","word-na-pdf":"DOC","pdf-na-word":"DOC"}
+tiles = "".join(f'<a class="tile" href="{BASE}{x["slug"]}/"><i>{E(ICON.get(x["slug"], x["nav"][:4]))}</i><h3>{E(x["h1"].split(" – ")[0].split(":")[0])}</h3><p>{E(x["desc"].split(".")[0])}.</p></a>' for x in TOOLS)
 
 app = src
 app = app.replace('<nav class="nav" id="nav"></nav>', f'<nav class="nav" id="nav">{nav}</nav>')
