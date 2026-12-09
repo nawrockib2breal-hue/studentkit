@@ -126,7 +126,7 @@ TOOLS += [
  dict(slug="generator-prezentacji", view="prezentacja", nav="PPT",
   title="Generator prezentacji online – PowerPoint na zajęcia za darmo | StudentKit",
   h1="Generator prezentacji na zajęcia – gotowy PowerPoint w minutę",
-  desc="Zrób prezentację na zajęcia lub do szkoły za darmo: wpisz treść, wybierz jeden z 6 motywów i pobierz plik PowerPoint (.pptx) albo PDF.",
+  desc="Zrób prezentację na zajęcia lub do szkoły za darmo: wpisz treść, wybierz jedną z 11 palet i pobierz plik PowerPoint (.pptx) albo PDF.",
   secs=[("Jak zrobić prezentację?","Wpisz tytuł, a potem treść slajdów: każdy slajd zaczynaj od „#”, a punkty od „-”. Wybierz motyw, sprawdź podgląd i pobierz plik PowerPoint. Otworzysz go w PowerPoincie, Google Slides i Keynote i dalej edytujesz."),
         ("Dobra prezentacja na zajęcia","Jeden slajd to jedna myśl, najwyżej 4–5 punktów. Krótkie hasła zamiast pełnych zdań. Na końcu slajd z podsumowaniem i miejscem na pytania.")],
   faq=[("Czy mogę edytować prezentację po pobraniu?","Tak, to zwykły plik .pptx."),("Czy generator jest darmowy?","Tak, bez rejestracji i znaku wodnego.")]),

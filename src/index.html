@@ -63,6 +63,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .tile:hover{transform:translateY(-3px);border-color:var(--acc)}
 .tile i{display:inline-grid;place-items:center;min-width:44px;padding:0 8px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;margin-bottom:10px}
 .tile p{margin:4px 0 0;color:var(--mute);font-size:14px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:14px}.tile h3{font-size:16px}.tile p{display:none}.tile i{min-width:38px;height:38px;font-size:12px}}
 </style>
 <section class="view band hero" id="v-start"><div class="wrap">
 <h1>Darmowe narzędzia na studia.<br>Bez rejestracji i bez wysyłania plików.</h1>
@@ -472,7 +473,7 @@ const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObje
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 /* ---------- routing ---------- */
-const TOOLS=[['pdf','PDF','Narzędzia PDF','Łącz, dziel, kompresuj, JPG ↔ PDF'],['obrazy','IMG','Zdjęcia','Kompresja, konwersja, HEIC → JPG'],['zdjecie','35×45','Zdjęcie do legitymacji','Kadrowanie 35×45 mm i arkusz do druku'],['cv','CV','Szablony CV','10 szablonów CV pod Twój kierunek'],['prezentacja','PPT','Prezentacje','Gotowa prezentacja PowerPoint w 6 motywach'],['zlecenie','ZŁ','Umowa zlecenie','Ile dostaniesz na rękę jako student'],['erasmus','EU','Erasmus+','Ile wyniesie stypendium za granicą'],['srednia','4,5','Średnia ECTS','Średnia ważona i próg stypendium'],['bibliografia','APA','Bibliografia','APA 7 i ISO 690 z DOI lub ISBN'],['znaki','ABC','Licznik znaków','Znaki ze spacjami i strony znormalizowane']];
+const TOOLS=[['cv','CV','Szablony CV','10 szablonów CV pod Twój kierunek'],['prezentacja','PPT','Prezentacje','Gotowa prezentacja PowerPoint w 6 motywach'],['pdf','PDF','Narzędzia PDF','Łącz, dziel, kompresuj, JPG ↔ PDF'],['obrazy','IMG','Zdjęcia','Kompresja, konwersja, HEIC → JPG'],['zdjecie','35×45','Zdjęcie do legitymacji','Kadrowanie 35×45 mm i arkusz do druku'],['zlecenie','ZŁ','Umowa zlecenie','Ile dostaniesz na rękę jako student'],['erasmus','EU','Erasmus+','Ile wyniesie stypendium za granicą'],['srednia','4,5','Średnia ECTS','Średnia ważona i próg stypendium'],['bibliografia','APA','Bibliografia','APA 7 i ISO 690 z DOI lub ISBN'],['znaki','ABC','Licznik znaków','Znaki ze spacjami i strony znormalizowane']];
 $('#nav').innerHTML=TOOLS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[2]}</a>`).join('');
 $('#tiles').innerHTML=TOOLS.map(t=>`<a class="tile" href="#${t[0]}"><i>${t[1]}</i><h3>${t[2]}</h3><p>${t[3]}</p></a>`).join('');
 const route=()=>{const h=location.hash.slice(1)||'start';const v=$('#v-'+h)?h:'start';$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0);document.title=(v==='start'?'':TOOLS.find(t=>t[0]===v)[2]+' · ')+'StudentKit.pl'};
