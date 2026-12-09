@@ -20,13 +20,15 @@ nav = "".join(f'<a href="{BASE}{VIEW_SLUG[t[0]]}/" data-v="{t[0]}">{t[2]}</a>' f
 ICON = {"polacz-pdf":"PDF","podziel-pdf":"PDF","jpg-na-pdf":"JPG","pdf-na-jpg":"JPG","kompresja-pdf":"MB","kompresja-zdjec":"IMG","heic-na-jpg":"HEIC","zdjecie-do-legitymacji":"35×45","generator-cv":"CV","szablony-cv":"CV","generator-prezentacji":"PPT","kalkulator-umowy-zlecenie":"ZŁ","kalkulator-erasmus":"€","kalkulator-sredniej":"4,5","generator-bibliografii":"APA","licznik-znakow":"ABC","word-na-pdf":"DOC","pdf-na-word":"DOC"}
 PRIO = ["szablony-cv","generator-prezentacji","generator-cv"]
 TILES = sorted(TOOLS, key=lambda x: (PRIO.index(x["slug"]) if x["slug"] in PRIO else 9))
-tiles = "".join(f'<a class="tile" href="{BASE}{x["slug"]}/"><i>{E(ICON.get(x["slug"], x["nav"][:4]))}</i><h3>{E(x["h1"].split(" – ")[0].split(":")[0])}</h3><p>{E(re.split(r"(?<=[.!?])\s", x["desc"])[0])}</p></a>' for x in TILES)
+KW = {"polacz-pdf":"scal złącz merge łączenie kilka pdf jeden plik","podziel-pdf":"wytnij strony rozdziel split wyodrębnij","jpg-na-pdf":"zdjęcie obraz skan png na pdf zrób pdf ze zdjęć","pdf-na-jpg":"pdf do obrazka png zdjęcie strony","kompresja-pdf":"zmniejsz pdf za duży plik usos rozmiar mb kompresuj","kompresja-zdjec":"zmniejsz zdjęcie zmień format webp png jpg kompresuj","heic-na-jpg":"iphone heic zdjęcia z telefonu konwertuj","zdjecie-do-legitymacji":"35x45 legitymacja dyplom zdjęcie paszportowe biometryczne","generator-cv":"życiorys resume cv kreator praca praktyki staż","szablony-cv":"wzór cv szablon ładne cv premium ats","generator-prezentacji":"prezentacja slajdy powerpoint pptx google slides referat","kalkulator-umowy-zlecenie":"zlecenie netto brutto pensja wypłata podatek zus student 26","kalkulator-erasmus":"erasmus stypendium wyjazd zagranica budżet","kalkulator-sredniej":"średnia ważona ects oceny stypendium rektora","generator-bibliografii":"przypisy bibliografia apa harvard cytowanie źródła praca dyplomowa licencjat","licznik-znakow":"znaki ze spacjami słowa strony znormalizowane","word-na-pdf":"docx doc word do pdf konwertuj","pdf-na-word":"edytuj pdf docx word"}
+tiles = "".join(f'<a class="tile" data-k="{E(KW.get(x["slug"],""))}" href="{BASE}{x["slug"]}/"><i>{E(ICON.get(x["slug"], x["nav"][:4]))}</i><h3>{E(x["h1"].split(" – ")[0].split(":")[0])}</h3><p>{E(re.split(r"(?<=[.!?])\s", x["desc"])[0])}</p></a>' for x in TILES)
 
 app = src
 app = app.replace('<nav class="nav" id="nav"></nav>', f'<nav class="nav" id="nav">{nav}</nav>')
 app = app.replace('<div class="tiles" id="tiles"></div>', f'<div class="tiles" id="tiles">{tiles}</div>')
 app = re.sub(r"\$\('#nav'\)\.innerHTML=.*?\n", "\n", app)
 app = re.sub(r"\$\('#tiles'\)\.innerHTML=.*?\n", "\n", app)
+app = app.replace('<script>', '<script>window.SK_ART=' + json.dumps([[f'{BASE}poradnik/{a["slug"]}/', a['title'], a.get('description', a.get('desc',''))] for a in ARTICLES], ensure_ascii=False) + ';</script><script>', 1)
 app = app.replace('<a class="logo" href="#start">', f'<a class="logo" href="{BASE}"><img src="{BASE}logo.svg" alt="" width="30" height="30">')
 app = app.replace("location.hash.slice(1)||'start'", "location.hash.slice(1)||document.body.dataset.start||'start'")
 app = re.sub(r";document\.title=.*?'StudentKit\.pl'\}", "}", app)

@@ -72,10 +72,14 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1p
 .uni{margin-top:22px;border:2.5px dashed var(--ink);border-radius:20px;background:var(--card);padding:clamp(22px,4vw,40px);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .uni.on,.dragall .uni{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card))}
 .uni b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800;margin-bottom:4px}
+.srch{position:relative;margin-top:22px}.srch input{width:100%;padding:16px 18px 16px 48px;font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:16px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23888' stroke-width='2.4'%3E%3Ccircle cx='9.5' cy='9.5' r='7'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E") 16px 50%/22px no-repeat;color:var(--ink)}
+.qres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.15);overflow:hidden}.qres a{display:flex;gap:12px;align-items:baseline;padding:12px 16px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}.qres a:first-child{border-top:0}.qres a:hover,.qres a.on{background:color-mix(in srgb,var(--acc) 9%,var(--card))}.qres small{color:var(--mute)}.qres em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc);margin-left:auto;white-space:nowrap}
+.uniAct .idea{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 6%,var(--card))}
 .uniAct{margin-top:16px;text-align:left}.uniAct .row{margin-top:10px}
 .files li .kind,.kind{flex:none;display:inline-block;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;margin-right:8px}
 body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;font-size:24px;font-weight:800;z-index:50;pointer-events:none}
 </style>
+<div class="srch"><input id="q" type="search" placeholder="Czego szukasz? np. połącz pdf, zdjęcie do legitymacji, erasmus" aria-label="Szukaj narzędzia" autocomplete="off"><div id="qRes" class="qres" hidden></div></div>
 <div class="uni" id="uniDrop" role="button" tabindex="0"><b>Upuść dowolny plik albo kliknij</b><span class="mute">PDF, zdjęcie, HEIC z iPhone'a, Word, tekst. Rozpoznamy typ i podpowiemy, co możesz z nim zrobić.</span><input type="file" id="uniIn" multiple hidden></div>
 <div class="uniAct card" id="uniAct" hidden></div>
 <div class="tiles" id="tiles"></div>
@@ -630,6 +634,32 @@ const grant=(sku,tpl)=>{if(sku==='bundle'){store.set('pakiet',true)}else if(tpl)
   else toast(d.error==='limit'?'Ten zakup był już użyty na kilku urządzeniach. Napisz: studentkit.pl/pomoc':'Nie udało się potwierdzić płatności. Odśwież stronę za chwilę albo napisz: studentkit.pl/pomoc')}
  catch(e){toast('Brak połączenia. Odśwież stronę, a dostęp się odblokuje.')}})();
 
+/* ---------- WYSZUKIWARKA ---------- */
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+const QIDX=[...document.querySelectorAll('#tiles .tile')].map(a=>({href:a.getAttribute('href'),t:a.querySelector('h3').textContent,d:a.querySelector('p').textContent,k:norm(a.textContent+' '+(a.dataset.k||'')),art:0}))
+ .concat((window.SK_ART||[]).map(x=>({href:x[0],t:x[1],d:'Poradnik',k:norm(x[1]+' '+x[2]),art:1})));
+let qSel=0;
+function qRun(){const v=norm($('#q').value.trim()),box=$('#qRes');if(v.length<2){box.hidden=true;return}
+ const ws=v.split(/\s+/).filter(Boolean);
+ const sc=QIDX.map(x=>{let s=0;for(const w of ws){if(x.k.includes(w))s+=2;else if(w.length>3&&x.k.includes(w.slice(0,w.length-2)))s+=1;else return{x,s:-1}}return{x,s:s-(x.art?3:0)+(norm(x.t).includes(ws[0])?2:0)}}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,7);
+ qSel=0;box.innerHTML=sc.length?sc.map((r,i)=>`<a href="${r.x.href}"${i?'':' class="on"'}><span><b>${esc(r.x.t)}</b><br><small>${esc(r.x.d)}</small></span>${r.x.art?'<em>Poradnik</em>':''}</a>`).join(''):`<a href="/pomoc/"><span><b>Nie mamy jeszcze takiego narzędzia</b><br><small>Napisz, czego potrzebujesz – dodamy je</small></span></a>`;box.hidden=false}
+$('#q').addEventListener('input',qRun);
+$('#q').addEventListener('keydown',e=>{const as=[...$('#qRes').querySelectorAll('a')];if(!as.length)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();qSel=(qSel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('on',i===qSel))}
+ else if(e.key==='Enter'){e.preventDefault();location.href=as[qSel].href}else if(e.key==='Escape')$('#qRes').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('#qRes').hidden=true});
+
+/* ---------- TEKST -> SLAJDY ---------- */
+function textToSlides(t){const paras=t.replace(/\r/g,'').split(/\n\s*\n/).map(p=>p.trim()).filter(p=>p.length>2);const out=[];
+ for(const p of paras){const lines=p.split('\n').map(l=>l.replace(/^[-•*\d.)\s]+/,'').trim()).filter(Boolean);if(!lines.length)continue;
+  let head=lines[0],rest=lines.slice(1);if(head.length>80||!rest.length){const s=p.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/);head=s[0].slice(0,70).replace(/[.:]$/,'');rest=s.slice(1)}
+  const pts=rest.join(' ').split(/(?<=[.!?;])\s+|\n/).map(x=>x.trim()).filter(x=>x.length>3).slice(0,5).map(x=>x.length>110?x.slice(0,107)+'…':x);
+  out.push('# '+head+'\n'+pts.map(x=>'- '+x).join('\n'));if(out.length>=14)break}
+ return out.join('\n\n')}
+async function fileText(u){if(u.k==='docx'){await loadMammoth();return(await mammoth.extractRawText({arrayBuffer:await u.f.arrayBuffer()})).value}
+ if(u.k==='pdf'){const doc=await pdfjsLib.getDocument({data:await u.f.arrayBuffer()}).promise;let t='';for(let i=1;i<=Math.min(doc.numPages,30);i++){const c=await(await doc.getPage(i)).getTextContent();let y=null;for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>14)t+='\n';t+=it.str+(it.hasEOL?'\n':' ');y=it.transform[5]}t+='\n\n'}return t}
+ return u.f.text()}
+
 /* ---------- ATS ---------- */
 const STOP=new Set('poszukujemy szukamy język języka dołącz oraz albo także jako przez przy jest będzie będą mamy oferujemy oczekujemy wymagania wymagamy obowiązki zakres twoje twój twoja nasz nasza nasze naszej naszego naszym który która które których firma firmy firmie pracy praca pracę zespole zespołu osoba osoby kandydat kandydata kandydatów mile widziane widziana lub dla oraz się nie tak ich jej jego ten tej tym tego się będziesz możliwość umowa umowy wynagrodzenie benefity aplikuj aplikacji dzień dni roku lat polsce warszawie także także również bardzo dobry dobra dobrej znajomość znajomości umiejętność umiejętności doświadczenie doświadczenia minimum około the and with for you our your will are have from this that'.split(' '));
 $('#ats-go').onclick=()=>{const ad=$('#ats-ad').value.toLowerCase();if(ad.trim().length<40){$('#ats-res').innerHTML='<p class="small">Wklej pełną treść ogłoszenia (co najmniej kilka zdań).</p>';return}
@@ -835,14 +865,19 @@ async function uniHandle(fs){if(!fs.length)return;const kinds=await Promise.all(
  if(ks.every(k=>k==='pdf')){if(all>1)A.push(['merge','Połącz w jeden PDF']);A.push(['compress','Zmniejsz rozmiar']);if(all===1){A.push(['pdf2word','Zamień na Word']);A.push(['split','Wytnij strony']);A.push(['pdf2img','Zamień na JPG'])}}
  else if(ks.every(isImg)){if(ks.includes('heic'))A.push(['img','Zamień HEIC na JPG']);A.push(['img2pdf','Zrób z tego PDF']);A.push(['img','Zmniejsz / zmień format']);if(all===1)A.push(['photo','Zdjęcie do legitymacji 35×45'])}
  else if(ks.every(k=>k==='docx'||k==='txt')){if(all===1&&ks[0]==='docx')A.push(['word2pdf','Zamień na PDF']);A.push(['count','Policz znaki i strony'])}
+ const I=[];if(all===1&&['pdf','docx','txt'].includes(ks[0])){(ks[0]==='pdf'?A.push(['toppt','Zrób z tego prezentację']):A.unshift(['toppt','Zrób z tego prezentację']));I.push('Notatki z wykładu albo referat zamienimy w slajdy: każdy akapit to osobny slajd z punktami. Potem wybierzesz motyw i pobierzesz PowerPoint.')}
+ if(ks.every(k=>k==='pdf'))I.push(all>1?'Kilka skanów jednej pracy? Połącz je w jeden plik i zmniejsz, żeby zmieścił się w USOS albo Teams.':'Za duży do USOS lub maila? „Zmniejsz rozmiar” zwykle tnie plik 2–5 razy. Potrzebujesz poprawić tekst? Zamień na Word.');
+ if(ks.every(isImg))I.push(all>1?'Zdjęcia notatek albo skanów zrobionych telefonem połącz w jeden PDF, wygodny do wysłania prowadzącemu.':'Masz zdjęcie twarzy? Przytniemy je do 35×45 do legitymacji, a w kreatorze CV możesz dodać je do życiorysu.');
+ if(ks.includes('pptx'))I.push('Chcesz nowocześniej wyglądające slajdy? Skopiuj treść do naszego generatora prezentacji i wybierz motyw.');
  const names=uniFiles.map(u=>`<li><span>${esc(u.f.name)}</span><span class="kind">${KIND[u.k]}</span></li>`).join('');
  let msg='';if(!A.length)msg=ks.some(k=>k==='pptx'||k==='xlsx'||k==='docx')?'<p class="mute">Prezentacje i arkusze zapisz jako PDF w PowerPoincie, PowerPoincie lub Google Docs (Plik → Pobierz → PDF), a potem wrzuć je tutaj.</p>':'<p class="mute">Nie rozpoznaliśmy tego pliku albo wrzucono różne typy naraz. Wrzuć pliki jednego rodzaju.</p>';
- box.innerHTML=`<h3>Rozpoznano: ${ks.map(k=>KIND[k]).join(', ')}</h3><ul class="files">${names}</ul>${msg}<div class="row">${A.map(a=>`<button class="btn${a===A[0]?'':' alt'}" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+ box.innerHTML=`<h3>Rozpoznano: ${ks.map(k=>KIND[k]).join(', ')}</h3><ul class="files">${names}</ul>${msg}<div class="row">${A.map(a=>`<button class="btn${a===A[0]?'':' alt'}" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>${I.map(x=>`<p class="idea small">💡 ${x}</p>`).join('')}`;
  box.hidden=false;if(location.hash!=='#start'&&(location.hash||document.body.dataset.start))location.hash='start';box.scrollIntoView({behavior:'smooth',block:'nearest'})}
 $('#uniAct').addEventListener('click',async e=>{const a=e.target.dataset.a;if(!a)return;const fs=uniFiles.map(u=>u.f);
  if(['merge','compress','split','pdf2img','img2pdf','pdf2word','word2pdf'].includes(a)){pdfMode=a;pdfUI();pdfFiles=PDFM[a][3]?fs:fs.slice(0,1);pdfRender();location.hash='pdf'}
  if(a==='img'){imgFiles=fs;imgRender();$('#imgFmt').value='image/jpeg';location.hash='obrazy'}
  if(a==='photo'){location.hash='zdjecie';phLoad(fs[0])}
+ if(a==='toppt'){const t=await fileText(uniFiles[0]);const s=textToSlides(t);if(!s){toast('Nie znaleźliśmy tekstu w pliku (to może być skan).');return}$('#pTyt').value=uniFiles[0].f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');$('#pTxt').value=s;location.hash='prezentacja';setTimeout(()=>pRender(),50)}
  if(a==='count'){let t='';for(const u of uniFiles){if(u.k==='docx'){await loadMammoth();t+=(await mammoth.extractRawText({arrayBuffer:await u.f.arrayBuffer()})).value+'\n'}else t+=await u.f.text()+'\n'}$('#kTxt').value=t.trim();kCalc();location.hash='znaki'}});
 const uz=$('#uniDrop');uz.onclick=()=>$('#uniIn').click();uz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#uniIn').click()}};
 $('#uniIn').onchange=e=>{uniHandle([...e.target.files]);e.target.value=''};
