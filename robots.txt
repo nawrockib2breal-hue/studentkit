@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nawrockib2breal-hue.github.io/studentkit/sitemap.xml

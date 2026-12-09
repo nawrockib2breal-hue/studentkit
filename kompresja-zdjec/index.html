@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompresja zdjęć online – zmniejsz JPG, PNG, WEBP | StudentKit</title>
+<meta name="description" content="Zmniejsz zdjęcia i zmień format na JPG, WEBP lub PNG. Wiele plików naraz, pobieranie w ZIP. Za darmo i bez wysyłania na serwer.">
+<link rel="canonical" href="https://nawrockib2breal-hue.github.io/studentkit/kompresja-zdjec/"><meta property="og:type" content="website"><meta property="og:title" content="Kompresja zdjęć online – zmniejsz JPG, PNG, WEBP | StudentKit"><meta property="og:description" content="Zmniejsz zdjęcia i zmień format na JPG, WEBP lub PNG. Wiele plików naraz, pobieranie w ZIP. Za darmo i bez wysyłania na serwer."><meta property="og:url" content="https://nawrockib2breal-hue.github.io/studentkit/kompresja-zdjec/"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="StudentKit.pl"><meta name="robots" content="index,follow"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Kompresja i konwersja zdjęć online", "url": "https://nawrockib2breal-hue.github.io/studentkit/kompresja-zdjec/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "pl-PL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Który format wybrać?", "acceptedAnswer": {"@type": "Answer", "text": "JPG do zdjęć, PNG do grafik z przezroczystością, WEBP gdy liczy się najmniejszy rozmiar na stronie WWW."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StudentKit", "item": "https://nawrockib2breal-hue.github.io/studentkit/"}, {"@type": "ListItem", "position": 2, "name": "Kompresja i konwersja zdjęć online", "item": "https://nawrockib2breal-hue.github.io/studentkit/kompresja-zdjec/"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rzeczowy, studencki, szybki. IDEA: zeszyt w kratkę + legitymacja studencka.
+   PICTURE: siatka kafli-narzędzi, każde narzędzie działa od razu. COLOUR: biel, granat #13242e, czerwień #d4213d.
+   TYPE: Overpass 800/400. LAYOUT: pasek nawigacji, widok narzędzia w jednej kolumnie, panel wyniku obok. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#0f1a20);--card:light-dark(#fff,#16252d);--ink:light-dark(#13242e,#e8eef0);--mute:light-dark(#5a6b74,#9fb2bb);--line:light-dark(#dfe5e8,#29404b);--acc:#d4213d;--acc2:light-dark(#1f6f8b,#6cc3e0);--grid:light-dark(#eef2f4,#13222a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,50px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:19px}
+a{color:var(--acc2)}.mute{color:var(--mute)}.small{font-size:13px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc2) 45%,transparent);outline-offset:1px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px}.chk input{width:20px;height:20px;flex:none}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,28px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.big{font-size:clamp(36px,6vw,60px);font-weight:800;line-height:1;white-space:nowrap}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.note{border-left:4px solid var(--acc2);padding:8px 14px;background:var(--grid);border-radius:0 10px 10px 0;font-size:14px;margin-top:16px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;cursor:pointer;background:var(--grid)}
+.drop.on{border-color:var(--acc)}
+.files{list-style:none;padding:0;margin:12px 0}.files li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files button{min-width:36px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.status{margin-top:10px;font-size:14px;color:var(--mute);min-height:1.4em}
+.view{display:none}.view.on{display:block}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-start="obrazy">
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);white-space:nowrap}.logo b{color:var(--acc)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+.nav a.on{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="/studentkit/">Student<b>Kit</b>.pl</a><nav class="nav" id="nav"><a href="/studentkit/polacz-pdf/" data-v="pdf">Narzędzia PDF</a><a href="/studentkit/kompresja-zdjec/" data-v="obrazy">Zdjęcia</a><a href="/studentkit/zdjecie-do-legitymacji/" data-v="zdjecie">Zdjęcie do legitymacji</a><a href="/studentkit/generator-cv/" data-v="cv">Generator CV</a><a href="/studentkit/kalkulator-umowy-zlecenie/" data-v="zlecenie">Umowa zlecenie</a><a href="/studentkit/kalkulator-erasmus/" data-v="erasmus">Erasmus+</a><a href="/studentkit/kalkulator-sredniej/" data-v="srednia">Średnia ECTS</a><a href="/studentkit/generator-bibliografii/" data-v="bibliografia">Bibliografia</a><a href="/studentkit/licznik-znakow/" data-v="znaki">Licznik znaków</a><a href="/studentkit/poradnik/" data-v="poradnik">Poradnik</a></nav></div></header>
+
+<main>
+<!-- START -->
+<style>
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:26px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc)}
+.tile i{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;margin-bottom:10px}
+.tile p{margin:4px 0 0;color:var(--mute);font-size:14px}
+</style>
+<section class="view band hero" id="v-start"><div class="wrap">
+<h2 class="h1">Darmowe narzędzia na studia.<br>Bez rejestracji i bez wysyłania plików.</h2>
+<p class="mute" style="max-width:640px">Pliki są przetwarzane w Twojej przeglądarce i nie trafiają na żaden serwer. PDF-y, zdjęcia, CV, kalkulatory i bibliografia w jednym miejscu.</p>
+<style>
+.uni{margin-top:22px;border:2.5px dashed var(--ink);border-radius:20px;background:var(--card);padding:clamp(22px,4vw,40px);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.uni.on,.dragall .uni{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card))}
+.uni b{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:800;margin-bottom:4px}
+.uniAct{margin-top:16px;text-align:left}.uniAct .row{margin-top:10px}
+.files li .kind,.kind{flex:none;display:inline-block;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;margin-right:8px}
+body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:20px;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;font-size:24px;font-weight:800;z-index:50;pointer-events:none}
+</style>
+<div class="uni" id="uniDrop" role="button" tabindex="0"><b>Upuść dowolny plik albo kliknij</b><span class="mute">PDF, zdjęcie, HEIC z iPhone'a, Word, tekst. Rozpoznamy typ i podpowiemy, co możesz z nim zrobić.</span><input type="file" id="uniIn" multiple hidden></div>
+<div class="uniAct card" id="uniAct" hidden></div>
+<div class="tiles" id="tiles"><a class="tile" href="/studentkit/polacz-pdf/"><i>PDF</i><h3>Połącz PDF online</h3><p>Połącz pliki PDF w jeden dokument za darmo, bez rejestracji i bez wysyłania plików na serwer.</p></a><a class="tile" href="/studentkit/podziel-pdf/"><i>PDF</i><h3>Podziel PDF i wytnij wybrane strony</h3><p>Wytnij strony z PDF albo podziel dokument na osobne pliki.</p></a><a class="tile" href="/studentkit/jpg-na-pdf/"><i>PDF</i><h3>JPG na PDF</h3><p>Zamień zdjęcia JPG, PNG lub HEIC z iPhone&#x27;a na jeden plik PDF w formacie A4.</p></a><a class="tile" href="/studentkit/pdf-na-jpg/"><i>PDF</i><h3>PDF na JPG</h3><p>Zamień każdą stronę PDF na plik JPG i pobierz je w archiwum ZIP.</p></a><a class="tile" href="/studentkit/kompresja-pdf/"><i>PDF</i><h3>Kompresja PDF</h3><p>Zmniejsz rozmiar PDF ze skanami lub prezentacją, żeby zmieścić się w limicie USOS, Teams albo e-maila.</p></a><a class="tile" href="/studentkit/kompresja-zdjec/"><i>Zdjęc</i><h3>Kompresja i konwersja zdjęć online</h3><p>Zmniejsz zdjęcia i zmień format na JPG, WEBP lub PNG.</p></a><a class="tile" href="/studentkit/heic-na-jpg/"><i>Zdjęc</i><h3>HEIC na JPG</h3><p>Zamień zdjęcia HEIC z iPhone&#x27;a na JPG za darmo, wiele plików naraz.</p></a><a class="tile" href="/studentkit/zdjecie-do-legitymacji/"><i>Zdjęc</i><h3>Zdjęcie do legitymacji studenckiej i CV 35×45 mm</h3><p>Przytnij zdjęcie do formatu 35×45 mm do legitymacji studenckiej (ELS), CV lub USOS.</p></a><a class="tile" href="/studentkit/generator-cv/"><i>CV</i><h3>Darmowy generator CV z klauzulą RODO</h3><p>Stwórz CV online za darmo, z klauzulą RODO i zdjęciem.</p></a><a class="tile" href="/studentkit/kalkulator-umowy-zlecenie/"><i>Zlece</i><h3>Kalkulator umowy zlecenie 2026</h3><p>Oblicz wynagrodzenie netto z umowy zlecenie w 2026 roku.</p></a><a class="tile" href="/studentkit/kalkulator-erasmus/"><i>Erasm</i><h3>Kalkulator stypendium Erasmus+ 2026</h3><p>Sprawdź, ile wyniesie stypendium Erasmus+ na studia lub praktykę w 2026: stawki według krajów, dodatek 250 €, podróż, przeliczenie na złotówki.</p></a><a class="tile" href="/studentkit/kalkulator-sredniej/"><i>Średn</i><h3>Kalkulator średniej ważonej ECTS</h3><p>Policz średnią ważoną ocen według punktów ECTS i sprawdź, czy łapiesz się na stypendium rektora.</p></a><a class="tile" href="/studentkit/generator-bibliografii/"><i>Bibli</i><h3>Generator bibliografii i przypisów</h3><p>Twórz bibliografię do pracy licencjackiej i magisterskiej w stylu APA 7 lub PN-ISO 690.</p></a><a class="tile" href="/studentkit/licznik-znakow/"><i>Liczn</i><h3>Licznik znaków ze spacjami</h3><p>Policz znaki ze spacjami i bez, słowa, strony znormalizowane (1800 znaków) i arkusze wydawnicze.</p></a></div>
+</div></section>
+
+<!-- PDF -->
+<section class="view band" id="v-pdf"><div class="wrap">
+<h2>Narzędzia PDF</h2>
+<div class="row" id="pdfModes"></div>
+<div class="two" style="margin-top:18px">
+<div class="card">
+ <div class="drop" id="pdfDrop">Upuść pliki tutaj lub <u>wybierz z dysku</u><input type="file" id="pdfIn" multiple hidden></div>
+ <ul class="files" id="pdfList"></ul>
+ <div id="pdfOpts"></div>
+ <div class="row"><button class="btn" id="pdfGo">Wykonaj</button><button class="btn alt" id="pdfClear">Wyczyść</button></div>
+ <div class="status" id="pdfSt"></div>
+</div>
+<div class="card" id="pdfHelp"></div>
+</div>
+</div></section>
+
+<!-- OBRAZY -->
+<section class="view band" id="v-obrazy"><div class="wrap">
+<h1>Kompresja i konwersja zdjęć online</h1>
+<div class="two">
+<div class="card">
+ <div class="drop" id="imgDrop">Upuść zdjęcia (JPG, PNG, WEBP, HEIC z iPhone'a) lub <u>wybierz</u><input type="file" id="imgIn" multiple accept="image/*,.heic,.heif" hidden></div>
+ <ul class="files" id="imgList"></ul>
+ <label for="imgFmt">Format wyjściowy</label><select id="imgFmt"><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select>
+ <label for="imgQ">Jakość: <span id="imgQv">80</span>%</label><input type="range" id="imgQ" min="30" max="100" value="80" style="padding:0">
+ <label for="imgW">Maks. szerokość (px, puste = bez zmian)</label><input id="imgW" type="number" placeholder="np. 1920">
+ <div class="row"><button class="btn" id="imgGo">Konwertuj i pobierz</button></div>
+ <div class="status" id="imgSt"></div>
+</div>
+<div class="card"><h3>Kiedy się przydaje</h3><p class="mute">Za duży plik do USOS, Teams albo e-maila? Zmniejsz zdjęcia do 1920 px i jakości 75%: plik zwykle waży 5–10 razy mniej. Zdjęcia HEIC z iPhone'a zamienisz tu na JPG, który otworzy każdy komputer.</p><p class="mute">Kilka plików pobierzesz jako jedno archiwum ZIP.</p></div>
+</div>
+</div></section>
+
+<!-- ZDJĘCIE DO DOKUMENTÓW -->
+<section class="view band" id="v-zdjecie"><div class="wrap">
+<h2>Zdjęcie do legitymacji, dowodu i CV (35×45 mm)</h2>
+<div class="two">
+<div class="card">
+ <div class="drop" id="phDrop">Wybierz zdjęcie twarzy na jasnym tle<input type="file" id="phIn" accept="image/*,.heic" hidden></div>
+ <label for="phZ">Powiększenie</label><input type="range" id="phZ" min="100" max="300" value="100" style="padding:0">
+ <label for="phX">Przesunięcie w poziomie</label><input type="range" id="phX" min="-50" max="50" value="0" style="padding:0">
+ <label for="phY">Przesunięcie w pionie</label><input type="range" id="phY" min="-50" max="50" value="0" style="padding:0">
+ <div class="row"><button class="btn" id="phOne">Pobierz zdjęcie (JPG 300 dpi)</button><button class="btn alt" id="phSheet">Arkusz 10×15 do druku (4 szt.)</button></div>
+ <div class="note">Twarz powinna zajmować 70–80% wysokości zdjęcia: od brody do czubka głowy. Linie pomocnicze pokazują ten obszar. Do dowodu osobistego urząd może wymagać zdjęcia od fotografa.</div>
+</div>
+<div class="card" style="display:grid;place-items:center"><canvas id="phC" width="413" height="531" style="width:min(100%,260px);border-radius:6px;border:1px solid var(--line);background:var(--grid)"></canvas></div>
+</div>
+</div></section>
+
+<!-- CV -->
+<style>
+.cvwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.paper{background:#fff;color:#1a1a1a;aspect-ratio:210/297;width:100%;max-width:794px;padding:5.5% 6%;box-shadow:0 10px 40px rgba(0,0,0,.12);font-size:clamp(8px,1.15vw,13px);line-height:1.45;overflow:hidden;display:flex;flex-direction:column}
+.paper h1{font-size:2.4em;margin:0;color:#13242e}.paper .pos{color:#d4213d;font-weight:600;font-size:1.15em}
+.paper .ct{color:#555;margin:.5em 0 1em;font-size:.92em}
+.paper h4{font-size:1em;text-transform:uppercase;letter-spacing:.06em;color:#13242e;border-bottom:2px solid #d4213d;padding-bottom:2px;margin:1.1em 0 .5em}
+.paper .it{margin-bottom:.6em}.paper .it b{display:block}.paper .it em{color:#666;font-style:normal;font-size:.9em}
+.paper .hd{display:flex;gap:1.4em;align-items:center}.paper .hd img{width:6.5em;height:8.3em;object-fit:cover;border-radius:4px}
+.paper .rodo{margin-top:auto;font-size:.72em;color:#666;padding-top:1em}
+.paper p{margin:.2em 0}
+@media(max-width:900px){.cvwrap{grid-template-columns:minmax(0,1fr)}.paper{font-size:clamp(6px,1.9vw,12px)}}
+@media print{body *{visibility:hidden}#cvPaper,#cvPaper *{visibility:visible}#cvPaper{position:fixed;inset:0;max-width:none;box-shadow:none;font-size:11pt;padding:14mm 15mm;aspect-ratio:auto;height:100%}@page{size:A4;margin:0}}
+</style>
+<section class="view band" id="v-cv"><div class="wrap">
+<h2>Generator CV z klauzulą RODO</h2>
+<p class="mute">Wypełnij pola: podgląd aktualizuje się na bieżąco, a dane zapisują się w tej przeglądarce. „Pobierz PDF” otworzy okno drukowania, w którym wybierz „Zapisz jako PDF”.</p>
+<div class="cvwrap">
+<div class="card" id="cvForm">
+ <div class="two" style="gap:10px"><div><label for="cv-imie">Imię</label><input id="cv-imie"></div><div><label for="cv-nazwisko">Nazwisko</label><input id="cv-nazwisko"></div></div>
+ <label for="cv-stan">Stanowisko / cel</label><input id="cv-stan" placeholder="np. Stażysta w dziale marketingu">
+ <div class="two" style="gap:10px"><div><label for="cv-mail">E-mail</label><input id="cv-mail" type="email"></div><div><label for="cv-tel">Telefon</label><input id="cv-tel"></div></div>
+ <div class="two" style="gap:10px"><div><label for="cv-miasto">Miasto</label><input id="cv-miasto"></div><div><label for="cv-link">LinkedIn / portfolio</label><input id="cv-link"></div></div>
+ <label for="cv-foto">Zdjęcie (opcjonalnie)</label><input id="cv-foto" type="file" accept="image/*">
+ <label for="cv-omnie">O mnie</label><textarea id="cv-omnie"></textarea>
+ <label for="cv-dosw">Doświadczenie</label><textarea id="cv-dosw" placeholder="Format: okres | stanowisko | firma, a w kolejnych liniach opis. Pozycje oddziel pustą linią."></textarea>
+ <label for="cv-edu">Wykształcenie</label><textarea id="cv-edu" placeholder="2024–obecnie | Zarządzanie, studia I stopnia | Akademia Leona Koźmińskiego"></textarea>
+ <label for="cv-umiej">Umiejętności (po przecinku)</label><input id="cv-umiej">
+ <label for="cv-jez">Języki (po przecinku)</label><input id="cv-jez" placeholder="polski – ojczysty, angielski – C1">
+ <label for="cv-zaint">Zainteresowania</label><input id="cv-zaint">
+ <label for="cv-rodo">Klauzula RODO</label><select id="cv-rodo"><option value="1">Standardowa (bieżąca rekrutacja)</option><option value="2">Bieżąca + przyszłe rekrutacje</option><option value="0">Bez klauzuli</option></select>
+ <label for="cv-firma">Nazwa firmy (do klauzuli)</label><input id="cv-firma" placeholder="pozostaw puste, jeśli wysyłasz do wielu firm">
+ <div class="row"><button class="btn" id="cvPrint">Pobierz PDF</button><button class="btn alt" id="cvDemo">Wstaw przykład</button><button class="btn alt" id="cvReset">Wyczyść</button></div>
+</div>
+<div id="cvPaper" class="paper"></div>
+</div>
+</div></section>
+
+<!-- ZLECENIE -->
+<section class="view band" id="v-zlecenie"><div class="wrap">
+<h2>Kalkulator umowy zlecenie 2026</h2>
+<div class="two">
+<div class="card">
+ <label for="zBr">Kwota brutto (zł)</label><input id="zBr" type="number" value="3000" min="0">
+ <label class="chk"><input type="checkbox" id="zStud" checked> Mam status studenta lub ucznia</label>
+ <label class="chk"><input type="checkbox" id="z26" checked> Mam mniej niż 26 lat</label>
+ <label class="chk"><input type="checkbox" id="zChor"> Dobrowolne ubezpieczenie chorobowe</label>
+ <label class="chk"><input type="checkbox" id="zPit2"> Złożyłem PIT-2 (kwota zmniejszająca 300 zł)</label>
+ <div class="note">Student do 26. roku życia na zleceniu nie płaci ZUS ani składki zdrowotnej, a dzięki uldze dla młodych również PIT (do 85 528 zł przychodu rocznie). Brutto = netto. Minimalna stawka godzinowa w 2026 r. wynosi 31,40 zł brutto.</div>
+</div>
+<div class="card">
+ <div class="mute small">Na rękę</div><div class="big" id="zNet">–</div>
+ <table style="margin-top:16px"><tbody id="zTab"></tbody></table>
+ <p class="small mute">Wyliczenie szacunkowe przy jednej umowie i bez innych tytułów do ubezpieczeń. Przy umowach do 200 zł obowiązuje podatek zryczałtowany.</p>
+</div>
+</div>
+</div></section>
+
+<!-- ERASMUS -->
+<section class="view band" id="v-erasmus"><div class="wrap">
+<h2>Kalkulator stypendium Erasmus+</h2>
+<div class="two">
+<div class="card">
+ <label for="eTyp">Rodzaj wyjazdu</label><select id="eTyp"><option value="sms">Studia (SMS), od 2 miesięcy</option><option value="smt">Praktyka (SMT), od 2 miesięcy</option><option value="short">Krótki wyjazd 5–30 dni</option></select>
+ <label for="eKraj">Kraj docelowy</label><select id="eKraj"></select>
+ <div id="eLong"><div class="two" style="gap:10px"><div><label for="eM">Miesiące</label><input id="eM" type="number" value="5" min="2" max="12"></div><div><label for="eD">+ dni</label><input id="eD" type="number" value="0" min="0" max="29"></div></div></div>
+ <div id="eShort" hidden><label for="eDays">Liczba dni</label><input id="eDays" type="number" value="14" min="5" max="30"></div>
+ <label class="chk"><input type="checkbox" id="eFew"> Osoba z mniejszymi szansami (stypendium socjalne, niepełnosprawność, dziecko poniżej 8 lat, status uchodźcy)</label>
+ <label class="chk"><input type="checkbox" id="eTrav"> Uczelnia przyznaje dofinansowanie podróży</label>
+ <div id="eTravBox" hidden><label for="eDist">Odległość (kalkulator odległości KE)</label><select id="eDist"></select><label class="chk"><input type="checkbox" id="eGreen"> Podróż ekologiczna (pociąg, autobus, carpooling)</label></div>
+ <label for="eKurs">Kurs EUR/PLN</label><input id="eKurs" type="number" step="0.01" value="4.25">
+</div>
+<div class="card">
+ <div class="mute small">Łącznie</div><div class="big" id="eSum">–</div><div class="mute" id="ePln"></div>
+ <table style="margin-top:16px"><tbody id="eTab"></tbody></table>
+ <p class="small mute">Stawki z konkursu Erasmus+ 2026 (KA131) dla polskich uczelni. Uczelnia może przyznać mniej miesięcy, niż trwa wyjazd, dlatego ostateczną kwotę potwierdź u koordynatora.</p>
+</div>
+</div>
+</div></section>
+
+<!-- ŚREDNIA -->
+<section class="view band" id="v-srednia"><div class="wrap">
+<h2>Średnia ważona ECTS i stypendium rektora</h2>
+<div class="two">
+<div class="card">
+ <table><thead><tr><th>Przedmiot</th><th>Ocena</th><th class="n">ECTS</th><th></th></tr></thead><tbody id="sRows"></tbody></table>
+ <div class="row"><button class="btn alt" id="sAdd">+ Dodaj przedmiot</button></div>
+ <label for="sProg">Próg na stypendium rektora na Twoim kierunku (opcjonalnie)</label><input id="sProg" type="number" step="0.01" placeholder="np. 4.40">
+</div>
+<div class="card"><div class="mute small">Średnia ważona</div><div class="big" id="sAvg">–</div><p id="sInfo" class="mute"></p><p class="small mute">Wzór: Σ(ocena × ECTS) / Σ ECTS. Niektóre uczelnie liczą średnią arytmetyczną albo wliczają oceny z poprawek, więc sprawdź regulamin.</p></div>
+</div>
+</div></section>
+
+<!-- BIBLIOGRAFIA -->
+<section class="view band" id="v-bibliografia"><div class="wrap">
+<h2>Generator bibliografii i przypisów: APA 7 i ISO 690</h2>
+<div class="two">
+<div class="card">
+ <label for="bAuto">Wpisz DOI lub ISBN, a resztę uzupełnimy</label>
+ <div style="display:flex;gap:8px"><input id="bAuto" placeholder="10.1038/nature12373 lub 9788301123456"><button class="btn" id="bFetch">Szukaj</button></div>
+ <div class="status" id="bSt"></div>
+ <label for="bTyp">Typ źródła</label><select id="bTyp"><option value="book">Książka</option><option value="article">Artykuł w czasopiśmie</option><option value="web">Strona internetowa</option></select>
+ <label for="bAut">Autorzy (jeden w linii: Nazwisko, Imię)</label><textarea id="bAut" style="min-height:64px"></textarea>
+ <label for="bTyt">Tytuł</label><input id="bTyt">
+ <div class="two" style="gap:10px"><div><label for="bRok">Rok</label><input id="bRok"></div><div><label for="bMsc">Miejsce wydania</label><input id="bMsc"></div></div>
+ <div data-t="book"><label for="bWyd">Wydawnictwo</label><input id="bWyd"></div>
+ <div data-t="article"><label for="bCzas">Czasopismo</label><input id="bCzas"><div class="two" style="gap:10px"><div><label for="bTom">Tom / nr</label><input id="bTom" placeholder="12(3)"></div><div><label for="bStr">Strony</label><input id="bStr" placeholder="45–67"></div></div></div>
+ <div data-t="web"><label for="bSite">Nazwa serwisu</label><input id="bSite"><label for="bDost">Data dostępu</label><input id="bDost" type="date"></div>
+ <label for="bDoi">DOI / URL / ISBN</label><input id="bDoi">
+ <div class="row"><button class="btn" id="bAdd">Dodaj do bibliografii</button></div>
+</div>
+<div class="card">
+ <div class="row" style="margin-top:0"><select id="bStyl" style="width:auto"><option value="apa">APA 7</option><option value="iso">PN-ISO 690</option></select><button class="btn alt" id="bCopy">Kopiuj całość</button><button class="btn alt" id="bClr">Wyczyść</button></div>
+ <h3 style="margin-top:16px">Podgląd</h3><p id="bPrev" class="mute"></p>
+ <h3>Bibliografia (alfabetycznie)</h3><ol id="bList" style="padding-left:20px"></ol>
+</div>
+</div>
+</div></section>
+
+<!-- ZNAKI -->
+<section class="view band" id="v-znaki"><div class="wrap">
+<h2>Licznik znaków ze spacjami</h2>
+<div class="two">
+<div class="card"><label for="kTxt">Wklej tekst</label><textarea id="kTxt" style="min-height:280px"></textarea></div>
+<div class="card"><div class="mute small">Znaki ze spacjami</div><div class="big" id="kZn">0</div><table style="margin-top:16px"><tbody id="kTab"></tbody></table><p class="small mute">Strona znormalizowana to 1800 znaków ze spacjami, arkusz wydawniczy 40 000 znaków.</p></div>
+</div>
+</div></section>
+<style>.seo h2{font-size:26px;margin-top:1.2em}.seo p,.seo li{max-width:72ch}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{font-weight:600;cursor:pointer}.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}blockquote{margin:12px 0;padding:12px 16px;background:var(--grid);border-left:4px solid var(--acc)}</style><section class="band seo"><div class="wrap"><h2>Jak zmniejszyć zdjęcie?</h2><p>Dodaj zdjęcia, wybierz format, jakość i maksymalną szerokość. Ustawienia 1920 px i 75% zwykle zmniejszają plik 5–10 razy bez widocznej utraty jakości. Kilka plików pobierzesz jako ZIP.</p><h2>Najczęstsze pytania</h2><details><summary>Który format wybrać?</summary><p>JPG do zdjęć, PNG do grafik z przezroczystością, WEBP gdy liczy się najmniejszy rozmiar na stronie WWW.</p></details><h2>Inne narzędzia</h2><div class="rel"><a href="/studentkit/polacz-pdf/">Połącz PDF online</a><a href="/studentkit/podziel-pdf/">Podziel PDF i wytnij wybrane strony</a><a href="/studentkit/jpg-na-pdf/">JPG na PDF</a><a href="/studentkit/pdf-na-jpg/">PDF na JPG</a><a href="/studentkit/kompresja-pdf/">Kompresja PDF</a><a href="/studentkit/heic-na-jpg/">HEIC na JPG</a></div></div></section></main>
+
+<style>footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}</style>
+<footer class="band"><div class="wrap"><p><a href="/studentkit/polacz-pdf/">Połącz PDF online</a> · <a href="/studentkit/podziel-pdf/">Podziel PDF i wytnij wybrane strony</a> · <a href="/studentkit/jpg-na-pdf/">JPG na PDF</a> · <a href="/studentkit/pdf-na-jpg/">PDF na JPG</a> · <a href="/studentkit/kompresja-pdf/">Kompresja PDF</a> · <a href="/studentkit/kompresja-zdjec/">Kompresja i konwersja zdjęć online</a> · <a href="/studentkit/heic-na-jpg/">HEIC na JPG</a> · <a href="/studentkit/zdjecie-do-legitymacji/">Zdjęcie do legitymacji studenckiej i CV 35×45 mm</a> · <a href="/studentkit/generator-cv/">Darmowy generator CV z klauzulą RODO</a> · <a href="/studentkit/kalkulator-umowy-zlecenie/">Kalkulator umowy zlecenie 2026</a> · <a href="/studentkit/kalkulator-erasmus/">Kalkulator stypendium Erasmus+ 2026</a> · <a href="/studentkit/kalkulator-sredniej/">Kalkulator średniej ważonej ECTS</a> · <a href="/studentkit/generator-bibliografii/">Generator bibliografii i przypisów</a> · <a href="/studentkit/licznik-znakow/">Licznik znaków ze spacjami</a></p><p><a href="/studentkit/poradnik/umowa-zlecenie-student-2026/">Umowa zlecenie dla studenta 2026</a> · <a href="/studentkit/poradnik/stypendium-erasmus-2026-stawki/">Stypendium Erasmus+ 2026</a> · <a href="/studentkit/poradnik/klauzula-rodo-w-cv/">Klauzula RODO w CV 2026</a> · <a href="/studentkit/poradnik/jak-polaczyc-pdf/">Jak połączyć pliki PDF w jeden</a> · <a href="/studentkit/poradnik/jak-obliczyc-srednia-wazona/">Jak obliczyć średnią ważoną ze studiów (ECTS)</a></p>StudentKit.pl: darmowe narzędzia dla studentów. Pliki są przetwarzane lokalnie w przeglądarce. Kalkulatory mają charakter poglądowy i nie zastępują porady księgowej ani informacji z uczelni.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zl=n=>n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+const eur=n=>n.toLocaleString('pl-PL',{maximumFractionDigits:0})+' €';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sk_'+k,JSON.stringify(v))}catch{}}};
+const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+/* ---------- routing ---------- */
+const TOOLS=[['pdf','PDF','Narzędzia PDF','Łącz, dziel, kompresuj, JPG ↔ PDF'],['obrazy','IMG','Zdjęcia','Kompresja, konwersja, HEIC → JPG'],['zdjecie','35×45','Zdjęcie do legitymacji','Kadrowanie 35×45 mm i arkusz do druku'],['cv','CV','Generator CV','Gotowe CV z klauzulą RODO do PDF'],['zlecenie','ZŁ','Umowa zlecenie','Ile dostaniesz na rękę jako student'],['erasmus','EU','Erasmus+','Ile wyniesie stypendium za granicą'],['srednia','4,5','Średnia ECTS','Średnia ważona i próg stypendium'],['bibliografia','APA','Bibliografia','APA 7 i ISO 690 z DOI lub ISBN'],['znaki','ABC','Licznik znaków','Znaki ze spacjami i strony znormalizowane']];
+
+
+const route=()=>{const h=location.hash.slice(1)||document.body.dataset.start||'start';const v=$('#v-'+h)?h:'start';$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+
+/* ---------- drop zones ---------- */
+function dropZone(zone,input,onFiles){zone.onclick=()=>input.click();input.onchange=()=>{onFiles([...input.files]);input.value=''};
+ zone.ondragover=e=>{e.preventDefault();zone.classList.add('on')};zone.ondragleave=()=>zone.classList.remove('on');
+ zone.ondrop=e=>{e.preventDefault();zone.classList.remove('on');onFiles([...e.dataTransfer.files])}}
+const isHeic=f=>/hei[cf]$/i.test(f.name)||/hei[cf]/.test(f.type);
+let heicP;const loadHeic=()=>heicP||(heicP=new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)}));
+async function toBitmapSrc(f){if(isHeic(f)){await loadHeic();const b=await heic2any({blob:f,toType:'image/jpeg',quality:.92});return Array.isArray(b)?b[0]:b}return f}
+async function loadImg(blob){const url=URL.createObjectURL(blob);const im=new Image();im.src=url;await im.decode();return im}
+const canvasBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+
+/* ---------- PDF ---------- */
+const PDFM={merge:['Połącz PDF','Połącz kilka plików PDF w jeden. Ustaw kolejność strzałkami.','.pdf',true],split:['Podziel / wytnij strony','Wybierz zakres stron, np. 1-3,5,8-10, albo zapisz każdą stronę osobno.','.pdf',false],img2pdf:['JPG → PDF','Zamień zdjęcia lub skany z telefonu na jeden PDF (A4).','image/*,.heic',true],pdf2img:['PDF → JPG','Każda strona PDF jako osobny plik JPG (w ZIP).','.pdf',false],compress:['Kompresuj PDF','Zmniejsz rozmiar skanów i prezentacji. Strony są zapisywane jako obrazy, więc tekstu nie da się potem zaznaczać.','.pdf',false]};
+let pdfMode=document.body.dataset.pdf||'merge',pdfFiles=[];
+$('#pdfModes').innerHTML=Object.entries(PDFM).map(([k,v])=>`<button class="btn alt" data-m="${k}">${v[0]}</button>`).join('');
+function pdfUI(){$$('#pdfModes button').forEach(b=>{const on=b.dataset.m===pdfMode;b.style.background=on?'var(--ink)':'';b.style.color=on?'var(--bg)':''});
+ const m=PDFM[pdfMode];$('#pdfIn').accept=m[2];$('#pdfIn').multiple=m[3];
+ $('#pdfHelp').innerHTML=`<h3>${m[0]}</h3><p class="mute">${m[1]}</p><p class="small mute">Pliki nie opuszczają Twojego urządzenia.</p>`;
+ $('#pdfOpts').innerHTML=pdfMode==='split'?`<label for="pRange">Zakres stron</label><input id="pRange" placeholder="np. 1-3,5"><label class="chk"><input type="checkbox" id="pEach"> Każda strona jako osobny plik (ZIP)</label>`:pdfMode==='compress'||pdfMode==='pdf2img'?`<label for="pQ">Jakość</label><select id="pQ"><option value="1.2|0.6">Mocna kompresja</option><option value="1.6|0.75" selected>Zrównoważona</option><option value="2.2|0.85">Wysoka jakość</option></select>`:'';
+ pdfRender()}
+function pdfRender(){$('#pdfList').innerHTML=pdfFiles.map((f,i)=>`<li><span>${esc(f.name)}</span><small class="mute">${(f.size/1048576).toFixed(2)} MB</small><button data-u="${i}" aria-label="W górę">↑</button><button data-d="${i}" aria-label="W dół">↓</button><button data-x="${i}" aria-label="Usuń">✕</button></li>`).join('')}
+$('#pdfModes').onclick=e=>{const m=e.target.dataset.m;if(m){pdfMode=m;pdfFiles=[];pdfUI()}};
+$('#pdfList').onclick=e=>{const d=e.target.dataset;let i;if((i=d.u)!==undefined&&+i>0)[pdfFiles[i-1],pdfFiles[i]]=[pdfFiles[i],pdfFiles[i-1]];if((i=d.d)!==undefined&&+i<pdfFiles.length-1)[pdfFiles[+i+1],pdfFiles[i]]=[pdfFiles[i],pdfFiles[+i+1]];if((i=d.x)!==undefined)pdfFiles.splice(i,1);pdfRender()};
+dropZone($('#pdfDrop'),$('#pdfIn'),fs=>{pdfFiles=PDFM[pdfMode][3]?pdfFiles.concat(fs):fs.slice(0,1);pdfRender()});
+$('#pdfClear').onclick=()=>{pdfFiles=[];pdfRender();$('#pdfSt').textContent=''};
+const st=t=>$('#pdfSt').textContent=t;
+function parseRange(s,n){const out=[];for(const p of s.split(',')){const m=p.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)continue;let a=+m[1],b=m[2]?+m[2]:a;for(let i=a;i<=b;i++)if(i>=1&&i<=n)out.push(i-1)}return out}
+async function renderPages(file,scale,q,cb){const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const out=[];
+ for(let i=1;i<=doc.numPages;i++){st(`Strona ${i} z ${doc.numPages}…`);const p=await doc.getPage(i);const vp=p.getViewport({scale});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);await p.render({canvasContext:ctx,viewport:vp}).promise;out.push({blob:await canvasBlob(c,'image/jpeg',q),w:p.getViewport({scale:1}).width,h:p.getViewport({scale:1}).height})}return out}
+$('#pdfGo').onclick=async()=>{if(!pdfFiles.length)return st('Najpierw dodaj pliki.');const b=$('#pdfGo');b.disabled=true;const {PDFDocument}=PDFLib;const base=pdfFiles[0].name.replace(/\.[^.]+$/,'');
+ try{
+ if(pdfMode==='merge'){const out=await PDFDocument.create();for(const f of pdfFiles){st('Dodaję '+f.name);const src=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});(await out.copyPages(src,src.getPageIndices())).forEach(p=>out.addPage(p))}dl(new Blob([await out.save()],{type:'application/pdf'}),'polaczony.pdf')}
+ if(pdfMode==='split'){const src=await PDFDocument.load(await pdfFiles[0].arrayBuffer(),{ignoreEncryption:true});const n=src.getPageCount();const idx=$('#pRange').value.trim()?parseRange($('#pRange').value,n):[...Array(n).keys()];if(!idx.length)throw Error('Nieprawidłowy zakres stron.');
+  if($('#pEach').checked){const z=new JSZip();for(const i of idx){const d=await PDFDocument.create();d.addPage((await d.copyPages(src,[i]))[0]);z.file(`${base}-strona-${i+1}.pdf`,await d.save())}dl(await z.generateAsync({type:'blob'}),base+'-strony.zip')}
+  else{const d=await PDFDocument.create();(await d.copyPages(src,idx)).forEach(p=>d.addPage(p));dl(new Blob([await d.save()],{type:'application/pdf'}),base+'-wybrane.pdf')}}
+ if(pdfMode==='img2pdf'){const d=await PDFDocument.create();for(const f of pdfFiles){st('Dodaję '+f.name);const im=await loadImg(await toBitmapSrc(f));const c=document.createElement('canvas');const s=Math.min(1,2480/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const jpg=await d.embedJpg(await (await canvasBlob(c,'image/jpeg',.85)).arrayBuffer());const W=595.28,H=841.89,m=24;const r=Math.min((W-2*m)/jpg.width,(H-2*m)/jpg.height);const p=d.addPage([W,H]);p.drawImage(jpg,{x:(W-jpg.width*r)/2,y:(H-jpg.height*r)/2,width:jpg.width*r,height:jpg.height*r})}dl(new Blob([await d.save()],{type:'application/pdf'}),'skany.pdf')}
+ if(pdfMode==='pdf2img'){const [sc,q]=$('#pQ').value.split('|').map(Number);const pages=await renderPages(pdfFiles[0],sc,q);const z=new JSZip();pages.forEach((p,i)=>z.file(`${base}-${i+1}.jpg`,p.blob));dl(await z.generateAsync({type:'blob'}),base+'-jpg.zip')}
+ if(pdfMode==='compress'){const [sc,q]=$('#pQ').value.split('|').map(Number);const pages=await renderPages(pdfFiles[0],sc,q);const d=await PDFDocument.create();for(const p of pages){const j=await d.embedJpg(await p.blob.arrayBuffer());d.addPage([p.w,p.h]).drawImage(j,{x:0,y:0,width:p.w,height:p.h})}const bytes=await d.save();dl(new Blob([bytes],{type:'application/pdf'}),base+'-maly.pdf');st(`Gotowe: ${(pdfFiles[0].size/1048576).toFixed(2)} MB → ${(bytes.length/1048576).toFixed(2)} MB`);b.disabled=false;return}
+ st('Gotowe! Plik został pobrany.')}catch(e){st('Błąd: '+(e.message||e))}b.disabled=false};
+pdfUI();
+
+/* ---------- OBRAZY ---------- */
+let imgFiles=[];
+const imgRender=()=>$('#imgList').innerHTML=imgFiles.map(f=>`<li><span>${esc(f.name)}</span><small class="mute">${(f.size/1048576).toFixed(2)} MB</small></li>`).join('');
+dropZone($('#imgDrop'),$('#imgIn'),fs=>{imgFiles=imgFiles.concat(fs);imgRender()});
+$('#imgQ').oninput=e=>$('#imgQv').textContent=e.target.value;
+$('#imgGo').onclick=async()=>{const S=t=>$('#imgSt').textContent=t;if(!imgFiles.length)return S('Najpierw dodaj zdjęcia.');const t=$('#imgFmt').value,q=$('#imgQ').value/100,mw=+$('#imgW').value||0,ext={'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[t];let before=0,after=0;const outs=[];
+ try{for(const f of imgFiles){S('Przetwarzam '+f.name);before+=f.size;const im=await loadImg(await toBitmapSrc(f));const s=mw&&im.width>mw?mw/im.width:1;const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');if(t==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);const b=await canvasBlob(c,t,q);after+=b.size;outs.push([f.name.replace(/\.[^.]+$/,'')+'.'+ext,b])}
+ if(outs.length===1)dl(outs[0][1],outs[0][0]);else{const z=new JSZip();outs.forEach(o=>z.file(o[0],o[1]));dl(await z.generateAsync({type:'blob'}),'zdjecia.zip')}
+ S(`Gotowe: ${(before/1048576).toFixed(2)} MB → ${(after/1048576).toFixed(2)} MB`)}catch(e){S('Błąd: '+(e.message||e))}};
+
+/* ---------- ZDJĘCIE 35x45 ---------- */
+let phImg=null;const phC=$('#phC'),phX=phC.getContext('2d');
+function phDraw(){phX.fillStyle='#fff';phX.fillRect(0,0,413,531);if(phImg){const z=$('#phZ').value/100;const base=Math.max(413/phImg.width,531/phImg.height)*z;const w=phImg.width*base,h=phImg.height*base;const ox=(413-w)/2+($('#phX').value/100)*w*.5,oy=(531-h)/2+($('#phY').value/100)*h*.5;phX.drawImage(phImg,ox,oy,w,h)}}
+function phGuides(){phDraw();phX.strokeStyle='rgba(212,33,61,.8)';phX.setLineDash([6,5]);phX.lineWidth=2;[[531*.1],[531*.85]].forEach(([y])=>{phX.beginPath();phX.moveTo(0,y);phX.lineTo(413,y);phX.stroke()});phX.beginPath();phX.moveTo(206.5,0);phX.lineTo(206.5,531);phX.stroke();phX.setLineDash([])}
+const phLoad=async f=>{phImg=await loadImg(await toBitmapSrc(f));phGuides()};
+dropZone($('#phDrop'),$('#phIn'),fs=>phLoad(fs[0]));
+['#phZ','#phX','#phY'].forEach(s=>$(s).oninput=phGuides);phGuides();
+$('#phOne').onclick=async()=>{if(!phImg)return;phDraw();dl(await canvasBlob(phC,'image/jpeg',.95),'zdjecie-35x45.jpg');phGuides()};
+$('#phSheet').onclick=async()=>{if(!phImg)return;phDraw();const c=document.createElement('canvas');c.width=1181;c.height=1772;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);for(let i=0;i<4;i++){const cx=120+(i%2)*(413+120),cy=250+Math.floor(i/2)*(531+120);x.drawImage(phC,cx,cy);x.strokeStyle='#ccc';x.strokeRect(cx,cy,413,531)}dl(await canvasBlob(c,'image/jpeg',.95),'zdjecia-10x15.jpg');phGuides()};
+
+/* ---------- CV ---------- */
+const CVF=['imie','nazwisko','stan','mail','tel','miasto','link','omnie','dosw','edu','umiej','jez','zaint','rodo','firma'];
+let cv=store.get('cv',{rodo:'1'}),cvFoto=store.get('cvfoto','');
+const DEMO={imie:'Anna',nazwisko:'Kowalska',stan:'Stażystka w dziale marketingu',mail:'anna.kowalska@example.com',tel:'+48 600 000 000',miasto:'Warszawa',link:'linkedin.com/in/annakowalska',omnie:'Studentka II roku zarządzania. Interesuję się marketingiem internetowym i analizą danych. Szukam płatnego stażu, na którym rozwinę umiejętności prowadzenia kampanii.',dosw:'07.2025–09.2025 | Asystentka ds. social media | Agencja Przykład\nPrzygotowanie 40+ postów miesięcznie, raporty zasięgów w Meta Business Suite.\n\n2024–2025 | Kelnerka | Kawiarnia Przykładowa\nObsługa klientów, rozliczanie kasy.',edu:'2024–obecnie | Zarządzanie, studia I stopnia | Uczelnia Przykładowa w Warszawie\n\n2020–2024 | Liceum Ogólnokształcące, profil matematyczny',umiej:'Canva, Excel, Google Analytics 4, Meta Ads, copywriting',jez:'polski – ojczysty, angielski – C1, niemiecki – A2',zaint:'fotografia, bieganie, podcasty biznesowe',rodo:'1',firma:''};
+const RODO1='Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).';
+const blocks=t=>(t||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const [h,...r]=b.split('\n');const p=h.split('|').map(s=>s.trim());return `<div class="it"><b>${esc(p[1]||p[0])}${p[2]?' · '+esc(p[2]):''}</b>${p[1]?`<em>${esc(p[0])}</em>`:''}${r.length?`<p>${esc(r.join(' '))}</p>`:''}</div>`}).join('');
+function cvRender(){const v=cv;const sec=(t,h)=>h?`<h4>${t}</h4>${h}`:'';const list=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean).map(esc).join(' · ');
+ const firma=v.firma?esc(v.firma):'przyszłego pracodawcę';
+ const rodo=v.rodo==='0'?'':esc(RODO1)+(v.rodo==='2'?` Wyrażam również zgodę na przetwarzanie przez ${firma} danych osobowych na potrzeby przyszłych rekrutacji.`:'');
+ $('#cvPaper').innerHTML=`<div class="hd">${cvFoto?`<img src="${cvFoto}" alt="">`:''}<div><h1>${esc(v.imie||'Imię')} ${esc(v.nazwisko||'Nazwisko')}</h1><div class="pos">${esc(v.stan||'')}</div><div class="ct">${[v.mail,v.tel,v.miasto,v.link].filter(Boolean).map(esc).join(' · ')}</div></div></div>${sec('O mnie',v.omnie?`<p>${esc(v.omnie)}</p>`:'')}${sec('Doświadczenie',blocks(v.dosw))}${sec('Wykształcenie',blocks(v.edu))}${sec('Umiejętności',list(v.umiej))}${sec('Języki',list(v.jez))}${sec('Zainteresowania',esc(v.zaint||''))}<div class="rodo">${rodo}</div>`}
+function cvFill(){CVF.forEach(k=>$('#cv-'+k).value=cv[k]??(k==='rodo'?'1':''));cvRender()}
+CVF.forEach(k=>$('#cv-'+k).addEventListener('input',e=>{cv[k]=e.target.value;store.set('cv',cv);cvRender()}));
+$('#cv-foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=await loadImg(await toBitmapSrc(f));const c=document.createElement('canvas');const s=Math.min(1,400/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cvFoto=c.toDataURL('image/jpeg',.85);store.set('cvfoto',cvFoto);cvRender()};
+$('#cvDemo').onclick=()=>{cv={...DEMO};store.set('cv',cv);cvFill()};
+$('#cvReset').onclick=()=>{cv={rodo:'1'};cvFoto='';store.set('cv',cv);store.set('cvfoto','');cvFill()};
+$('#cvPrint').onclick=()=>{try{window.print()}catch{}};
+cvFill();
+
+/* ---------- ZLECENIE ---------- */
+function zCalc(){const b=Math.max(0,+$('#zBr').value||0),stud=$('#zStud').checked,u26=$('#z26').checked,chor=$('#zChor').checked,pit2=$('#zPit2').checked;$('#zChor').disabled=stud&&u26;
+ let em=0,re=0,ch=0,zd=0,pit=0,kup=0,emp=0;
+ if(!(stud&&u26)){em=b*.0976;re=b*.015;ch=chor?b*.0245:0;const soc=em+re+ch;zd=(b-soc)*.09;kup=(b-soc)*.2;const base=Math.round(b-soc-kup);pit=u26?0:Math.max(0,Math.round(base*.12-(pit2?300:0)));emp=b*(.0976+.065+.0167+.0245+.001)}
+ const net=b-em-re-ch-zd-pit;$('#zNet').textContent=zl(net);
+ const R=[['Brutto',b],['Emerytalna 9,76%',-em],['Rentowa 1,5%',-re],['Chorobowa 2,45%',-ch],['Zdrowotna 9%',-zd],['Zaliczka PIT 12%',-pit],['Koszt zleceniodawcy',b+emp]];
+ $('#zTab').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td class="n">${zl(r[1])}</td></tr>`).join('')+(stud&&u26?'<tr><td colspan="2" class="mute small">Zwolnienie z ZUS i składki zdrowotnej (student do 26 lat).</td></tr>':'')}
+['#zBr','#zStud','#z26','#zChor','#zPit2'].forEach(s=>$(s).addEventListener('input',zCalc));zCalc();
+
+/* ---------- ERASMUS ---------- */
+const EG={1:['Austria','Belgia','Dania','Finlandia','Francja','Irlandia','Islandia','Liechtenstein','Luksemburg','Niderlandy','Niemcy','Norwegia','Szwecja','Włochy'],2:['Cypr','Czechy','Estonia','Grecja','Hiszpania','Łotwa','Malta','Portugalia','Słowenia','Słowacja'],3:['Bułgaria','Chorwacja','Litwa','Macedonia Północna','Rumunia','Serbia','Turcja','Węgry']};
+const ER={1:{sms:670,smt:820},2:{sms:670,smt:820},3:{sms:600,smt:750}};
+const TRAV=[['10–99 km',56,28],['100–499 km',285,211],['500–1999 km',417,309],['2000–2999 km',535,395],['3000–3999 km',785,580],['4000–7999 km',1188,1188],['8000 km i więcej',1735,1735]];
+$('#eKraj').innerHTML=Object.entries(EG).map(([g,l])=>`<optgroup label="Grupa ${g}">${l.map(k=>`<option value="${g}">${k}</option>`).join('')}</optgroup>`).join('');
+$('#eKraj').value='2';$('#eKraj').selectedIndex=EG[1].length+4;
+$('#eDist').innerHTML=TRAV.map((t,i)=>`<option value="${i}"${i===2?' selected':''}>${t[0]}</option>`).join('');
+function eCalc(){const typ=$('#eTyp').value,g=$('#eKraj').value,few=$('#eFew').checked,kurs=+$('#eKurs').value||0;$('#eLong').hidden=typ==='short';$('#eShort').hidden=typ!=='short';$('#eTravBox').hidden=!$('#eTrav').checked;
+ const R=[];let sum=0;
+ if(typ==='short'){const d=Math.min(30,Math.max(5,+$('#eDays').value||5));const a=Math.min(d,14)*79+Math.max(0,d-14)*56;R.push([`Stawka dzienna (${Math.min(d,14)}×79 € + ${Math.max(0,d-14)}×56 €)`,a]);sum+=a;if(few){const t=d>14?150:100;R.push(['Dodatek: mniejsze szanse',t]);sum+=t}}
+ else{const rate=ER[g][typ],m=Math.max(0,+$('#eM').value||0),d=Math.max(0,+$('#eD').value||0),mon=m+d/30;const a=rate*mon;R.push([`${rate} € × ${mon.toFixed(2).replace('.',',')} mies.`,a]);sum+=a;if(few){const t=250*mon;R.push(['Dodatek 250 €/mies.: mniejsze szanse',t]);sum+=t}}
+ if($('#eTrav').checked){const t=TRAV[$('#eDist').value][$('#eGreen').checked?1:2];R.push(['Podróż ('+($('#eGreen').checked?'ekologiczna':'standardowa')+')',t]);sum+=t}
+ $('#eSum').textContent=eur(sum);$('#ePln').textContent=kurs?'≈ '+zl(sum*kurs):'';
+ $('#eTab').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td class="n">${eur(r[1])}</td></tr>`).join('')}
+['#eTyp','#eKraj','#eM','#eD','#eDays','#eFew','#eTrav','#eDist','#eGreen','#eKurs'].forEach(s=>$(s).addEventListener('input',eCalc));eCalc();
+
+/* ---------- ŚREDNIA ---------- */
+let sR=store.get('sr',[['Mikroekonomia','4.5',6],['Matematyka','3.5',5],['Język angielski','5',3],['Prawo gospodarcze','4',4]]);
+const OC=['2','3','3.5','4','4.5','5','5.5'];
+function sRender(){$('#sRows').innerHTML=sR.map((r,i)=>`<tr><td><input data-i="${i}" data-k="0" value="${esc(r[0])}" aria-label="Przedmiot"></td><td style="width:90px"><select data-i="${i}" data-k="1" aria-label="Ocena">${OC.map(o=>`<option${o==r[1]?' selected':''}>${o}</option>`).join('')}</select></td><td style="width:80px"><input data-i="${i}" data-k="2" type="number" min="0" value="${esc(r[2])}" aria-label="ECTS"></td><td style="width:44px"><button class="btn alt" style="padding:6px 10px" data-x="${i}" aria-label="Usuń">✕</button></td></tr>`).join('');sCalc()}
+function sCalc(){let a=0,w=0;sR.forEach(r=>{const e=+r[2]||0;a+=(+r[1])*e;w+=e});const avg=w?a/w:0;$('#sAvg').textContent=w?avg.toFixed(2).replace('.',','):'–';const p=+$('#sProg').value;
+ $('#sInfo').textContent=`${w} ECTS łącznie.`+(p&&w?(avg>=p?' Jesteś powyżej progu na stypendium rektora.':` Do progu brakuje ${(p-avg).toFixed(2).replace('.',',')}.`):'');store.set('sr',sR)}
+$('#sRows').addEventListener('input',e=>{const d=e.target.dataset;if(d.i!==undefined){sR[d.i][d.k]=e.target.value;sCalc()}});
+$('#sRows').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!==undefined){sR.splice(x,1);sRender()}});
+$('#sAdd').onclick=()=>{sR.push(['','4',5]);sRender()};$('#sProg').oninput=sCalc;sRender();
+
+/* ---------- BIBLIOGRAFIA ---------- */
+let bib=store.get('bib',[]);
+const bF=()=>({typ:$('#bTyp').value,aut:$('#bAut').value.split('\n').map(s=>s.trim()).filter(Boolean),tyt:$('#bTyt').value.trim(),rok:$('#bRok').value.trim(),msc:$('#bMsc').value.trim(),wyd:$('#bWyd').value.trim(),czas:$('#bCzas').value.trim(),tom:$('#bTom').value.trim(),str:$('#bStr').value.trim(),site:$('#bSite').value.trim(),dost:$('#bDost').value,doi:$('#bDoi').value.trim()});
+const split=a=>{const [n,i]=a.split(',').map(s=>(s||'').trim());return {n,i:i||''}};
+const ini=i=>i.split(/[\s-]+/).filter(Boolean).map(x=>x[0].toUpperCase()+'.').join(' ');
+function apaA(L){const a=L.map(split).map(x=>x.n+(x.i?', '+ini(x.i):''));if(a.length<2)return a[0]||'';return a.slice(0,-1).join(', ')+', & '+a[a.length-1]}
+function isoA(L){return L.map(split).map(x=>x.n.toUpperCase()+(x.i?', '+x.i:'')).join(', ')}
+const link=d=>!d?'':/^10\./.test(d)?'https://doi.org/'+d:d;
+const plDate=d=>{if(!d)return'';const [y,m,dd]=d.split('-');return `${dd}.${m}.${y}`};
+function fmt(e,s){const A=s==='apa'?apaA(e.aut):isoA(e.aut);const T=e.tyt,Y=e.rok||'b.d.';
+ if(s==='apa'){const head=(A?A+' ':'')+`(${Y}). `;
+  if(e.typ==='book')return head+`<i>${esc(T)}</i>. `+esc(e.wyd)+(e.wyd?'.':'')+(/^10\./.test(e.doi)?' '+esc(link(e.doi)):'');
+  if(e.typ==='article'){const m=e.tom.match(/^([^(]*)(\(.*\))?/)||[];return head+esc(T)+'. '+`<i>${esc(e.czas)}</i>`+(m[1]?`, <i>${esc(m[1].trim())}</i>`+esc(m[2]||''):'')+(e.str?', '+esc(e.str):'')+'.'+(e.doi?' '+esc(link(e.doi)):'')}
+  return head+`<i>${esc(T)}</i>. `+(e.site?esc(e.site)+'. ':'')+esc(e.doi)}
+ const a=A?esc(A)+'. ':'';
+ if(e.typ==='book')return a+`<i>${esc(T)}</i>. `+[e.msc,e.wyd].filter(Boolean).map(esc).join(': ')+(e.msc||e.wyd?', ':'')+esc(Y)+'.'+(e.doi&&!/^10\./.test(e.doi)?' ISBN '+esc(e.doi)+'.':e.doi?' DOI: '+esc(e.doi)+'.':'');
+ if(e.typ==='article')return a+esc(T)+'. '+`<i>${esc(e.czas)}</i>. `+esc(Y)+(e.tom?', '+esc(e.tom.replace(/\((.*)\)/,', nr $1')):'')+(e.str?', s. '+esc(e.str):'')+'.'+(e.doi?' DOI: '+esc(e.doi)+'.':'');
+ return a+`<i>${esc(T)}</i> [online]. `+(e.site?esc(e.site)+', ':'')+esc(Y)+'. '+(e.dost?`[dostęp: ${plDate(e.dost)}]. `:'')+(e.doi?'Dostępny w: '+esc(e.doi):'')}
+function bRender(){const s=$('#bStyl').value;$$('[data-t]').forEach(d=>d.hidden=d.dataset.t!==$('#bTyp').value);const cur=bF();$('#bPrev').innerHTML=cur.tyt?fmt(cur,s):'Wypełnij formularz, aby zobaczyć podgląd.';
+ const sorted=[...bib].sort((a,b)=>(a.aut[0]||a.tyt).localeCompare(b.aut[0]||b.tyt,'pl'));$('#bList').innerHTML=sorted.length?sorted.map(e=>`<li style="margin-bottom:8px">${fmt(e,s)}</li>`).join(''):'<li class="mute" style="list-style:none;margin-left:-20px">Brak pozycji.</li>';store.set('bib',bib)}
+$('#v-bibliografia').addEventListener('input',e=>{if(e.target.id!=='bAuto')bRender()});
+if(!$('#bDost').value){const t=new Date();$('#bDost').value=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`}
+$('#bAdd').onclick=()=>{const e=bF();if(!e.tyt)return;bib.push(e);['bAut','bTyt','bRok','bMsc','bWyd','bCzas','bTom','bStr','bSite','bDoi','bAuto'].forEach(i=>$('#'+i).value='');bRender()};
+$('#bClr').onclick=()=>{bib=[];bRender()};
+$('#bCopy').onclick=async()=>{const t=[...$('#bList').querySelectorAll('li')].map((l,i)=>(i+1)+'. '+l.textContent).join('\n');try{await navigator.clipboard.writeText(t);$('#bCopy').textContent='Skopiowano ✓'}catch{$('#bCopy').textContent='Zaznacz i skopiuj ręcznie'}setTimeout(()=>$('#bCopy').textContent='Kopiuj całość',1800)};
+$('#bFetch').onclick=async()=>{const q=$('#bAuto').value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//,'');const S=t=>$('#bSt').textContent=t;if(!q)return;S('Szukam…');
+ try{if(/^10\./.test(q)){const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(q));if(!r.ok)throw 0;const m=(await r.json()).message;$('#bTyp').value=m.type==='book'?'book':'article';$('#bAut').value=(m.author||[]).map(a=>`${a.family||''}, ${a.given||''}`).join('\n');$('#bTyt').value=(m.title||[''])[0];$('#bRok').value=((m.issued||{})['date-parts']||[[]])[0][0]||'';$('#bCzas').value=(m['container-title']||[''])[0];$('#bTom').value=(m.volume||'')+(m.issue?`(${m.issue})`:'');$('#bStr').value=(m.page||'').replace('-','–');$('#bWyd').value=m.publisher||'';$('#bDoi').value=q}
+ else{const isbn=q.replace(/[^0-9X]/gi,'');const r=await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);const j=(await r.json())['ISBN:'+isbn];if(!j)throw 0;$('#bTyp').value='book';$('#bAut').value=(j.authors||[]).map(a=>{const p=a.name.split(' ');return p.pop()+', '+p.join(' ')}).join('\n');$('#bTyt').value=j.title+(j.subtitle?': '+j.subtitle:'');$('#bRok').value=(j.publish_date||'').match(/\d{4}/)?.[0]||'';$('#bWyd').value=(j.publishers||[{}])[0].name||'';$('#bMsc').value=(j.publish_places||[{}])[0].name||'';$('#bDoi').value=isbn}
+ S('Uzupełniono. Sprawdź dane przed dodaniem.');bRender()}catch{S('Nie znaleziono. Uzupełnij pola ręcznie.')}};
+$('#bStyl').onchange=bRender;bRender();
+
+/* ---------- ZNAKI ---------- */
+function kCalc(){const t=$('#kTxt').value;const z=[...t.replace(/\r/g,'')].length,bez=[...t.replace(/\s/g,'')].length,w=(t.match(/\S+/g)||[]).length;$('#kZn').textContent=z.toLocaleString('pl-PL');
+ $('#kTab').innerHTML=[['Znaki bez spacji',bez.toLocaleString('pl-PL')],['Słowa',w.toLocaleString('pl-PL')],['Strony znormalizowane (1800 zn.)',(z/1800).toFixed(2).replace('.',',')],['Arkusze wydawnicze (40 000 zn.)',(z/40000).toFixed(3).replace('.',',')],['Czas czytania',Math.ceil(w/200)+' min']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('')}
+$('#kTxt').oninput=kCalc;kCalc();
+
+/* ---------- UNIWERSALNE POLE: rozpoznanie typu pliku ---------- */
+const KIND={pdf:'PDF',jpg:'Zdjęcie JPG',png:'Obraz PNG',webp:'Obraz WEBP',gif:'Obraz GIF',heic:'Zdjęcie HEIC (iPhone)',docx:'Dokument Word',pptx:'Prezentacja PowerPoint',xlsx:'Arkusz Excel',txt:'Tekst',other:'Nieznany typ'};
+async function sniff(f){const b=new Uint8Array(await f.slice(0,16).arrayBuffer());const hex=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');const asc=String.fromCharCode(...b);const ext=(f.name.split('.').pop()||'').toLowerCase();
+ if(asc.startsWith('%PDF'))return'pdf';if(hex.startsWith('ffd8ff'))return'jpg';if(hex.startsWith('89504e47'))return'png';if(asc.startsWith('GIF8'))return'gif';
+ if(asc.startsWith('RIFF')&&asc.slice(8,12)==='WEBP')return'webp';if(asc.slice(4,8)==='ftyp'&&/hei|hev|mif1|msf1|avif/.test(asc.slice(8,12)))return/avif/.test(asc.slice(8,12))?'other':'heic';
+ if(hex.startsWith('504b0304')&&['docx','pptx','xlsx'].includes(ext))return ext;
+ if(['txt','md','csv','rtf'].includes(ext)||(f.type||'').startsWith('text/'))return'txt';return'other'}
+const isImg=k=>['jpg','png','webp','gif','heic'].includes(k);
+let uniFiles=[];
+async function uniHandle(fs){if(!fs.length)return;const kinds=await Promise.all(fs.map(sniff));uniFiles=fs.map((f,i)=>({f,k:kinds[i]}));
+ const ks=[...new Set(kinds)],all=fs.length,box=$('#uniAct');const A=[];
+ if(ks.every(k=>k==='pdf')){if(all>1)A.push(['merge','Połącz w jeden PDF']);A.push(['compress','Zmniejsz rozmiar']);if(all===1){A.push(['split','Wytnij strony']);A.push(['pdf2img','Zamień na JPG'])}}
+ else if(ks.every(isImg)){if(ks.includes('heic'))A.push(['img','Zamień HEIC na JPG']);A.push(['img2pdf','Zrób z tego PDF']);A.push(['img','Zmniejsz / zmień format']);if(all===1)A.push(['photo','Zdjęcie do legitymacji 35×45'])}
+ else if(ks.every(k=>k==='docx'||k==='txt')){A.push(['count','Policz znaki i strony'])}
+ const names=uniFiles.map(u=>`<li><span>${esc(u.f.name)}</span><span class="kind">${KIND[u.k]}</span></li>`).join('');
+ let msg='';if(!A.length)msg=ks.some(k=>k==='pptx'||k==='xlsx'||k==='docx')?'<p class="mute">Pliki Office zapisz jako PDF w Wordzie, PowerPoincie lub Google Docs (Plik → Pobierz → PDF), a potem wrzuć je tutaj.</p>':'<p class="mute">Nie rozpoznaliśmy tego pliku albo wrzucono różne typy naraz. Wrzuć pliki jednego rodzaju.</p>';
+ box.innerHTML=`<h3>Rozpoznano: ${ks.map(k=>KIND[k]).join(', ')}</h3><ul class="files">${names}</ul>${msg}<div class="row">${A.map(a=>`<button class="btn${a===A[0]?'':' alt'}" data-a="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+ box.hidden=false;if(location.hash!=='#start'&&(location.hash||document.body.dataset.start))location.hash='start';box.scrollIntoView({behavior:'smooth',block:'nearest'})}
+let mmP;const loadMammoth=()=>mmP||(mmP=new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s)}));
+$('#uniAct').addEventListener('click',async e=>{const a=e.target.dataset.a;if(!a)return;const fs=uniFiles.map(u=>u.f);
+ if(['merge','compress','split','pdf2img','img2pdf'].includes(a)){pdfMode=a;pdfUI();pdfFiles=PDFM[a][3]?fs:fs.slice(0,1);pdfRender();location.hash='pdf'}
+ if(a==='img'){imgFiles=fs;imgRender();$('#imgFmt').value='image/jpeg';location.hash='obrazy'}
+ if(a==='photo'){location.hash='zdjecie';phLoad(fs[0])}
+ if(a==='count'){let t='';for(const u of uniFiles){if(u.k==='docx'){await loadMammoth();t+=(await mammoth.extractRawText({arrayBuffer:await u.f.arrayBuffer()})).value+'\n'}else t+=await u.f.text()+'\n'}$('#kTxt').value=t.trim();kCalc();location.hash='znaki'}});
+const uz=$('#uniDrop');uz.onclick=()=>$('#uniIn').click();uz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#uniIn').click()}};
+$('#uniIn').onchange=e=>{uniHandle([...e.target.files]);e.target.value=''};
+let dragN=0;const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+addEventListener('dragenter',e=>{if(hasFiles(e)){dragN++;document.body.classList.add('dragall')}});
+addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;document.body.classList.remove('dragall')}});
+addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault()});
+addEventListener('drop',e=>{dragN=0;document.body.classList.remove('dragall');if(e.defaultPrevented||!hasFiles(e))return;if(e.target.closest&&e.target.closest('.drop'))return;e.preventDefault();uniHandle([...e.dataTransfer.files])});
+}
+</script>
+</body>
+</html>

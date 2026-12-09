@@ -1,0 +1,119 @@
+import os, re, json, html, sys, shutil, datetime
+from content import TOOLS, ARTICLES
+
+SITE = os.environ.get("SITE", "https://nawrockib2breal-hue.github.io/studentkit").rstrip("/")
+BASE = os.environ.get("BASE", "/studentkit/")
+GSC = os.environ.get("GSC", "")  # google-site-verification content
+OUT = "dist"
+TODAY = datetime.date.today().isoformat()
+E = html.escape
+
+src = open("index.html", encoding="utf-8").read()
+VIEW_SLUG = {"pdf": "polacz-pdf", "obrazy": "kompresja-zdjec", "zdjecie": "zdjecie-do-legitymacji", "cv": "generator-cv",
+             "zlecenie": "kalkulator-umowy-zlecenie", "erasmus": "kalkulator-erasmus", "srednia": "kalkulator-sredniej",
+             "bibliografia": "generator-bibliografii", "znaki": "licznik-znakow"}
+
+# --- statyczna nawigacja i kafle (linki widoczne dla Google) ---
+TOOLS_JS = re.search(r"const TOOLS=(\[.*?\]);", src).group(1)
+tools_list = json.loads(TOOLS_JS.replace("'", '"'))
+nav = "".join(f'<a href="{BASE}{VIEW_SLUG[t[0]]}/" data-v="{t[0]}">{t[2]}</a>' for t in tools_list) + f'<a href="{BASE}poradnik/" data-v="poradnik">Poradnik</a>'
+tiles = "".join(f'<a class="tile" href="{BASE}{x["slug"]}/"><i>{E(x["nav"][:5])}</i><h3>{E(x["h1"].split(" – ")[0].split(":")[0])}</h3><p>{E(x["desc"].split(".")[0])}.</p></a>' for x in TOOLS)
+
+app = src
+app = app.replace('<nav class="nav" id="nav"></nav>', f'<nav class="nav" id="nav">{nav}</nav>')
+app = app.replace('<div class="tiles" id="tiles"></div>', f'<div class="tiles" id="tiles">{tiles}</div>')
+app = re.sub(r"\$\('#nav'\)\.innerHTML=.*?\n", "\n", app)
+app = re.sub(r"\$\('#tiles'\)\.innerHTML=.*?\n", "\n", app)
+app = app.replace('<a class="logo" href="#start">', f'<a class="logo" href="{BASE}">')
+app = app.replace("location.hash.slice(1)||'start'", "location.hash.slice(1)||document.body.dataset.start||'start'")
+app = re.sub(r";document\.title=.*?'StudentKit\.pl'\}", "}", app)
+app = app.replace("window.scrollTo(0,0);", "")
+app = app.replace("let pdfMode='merge'", "let pdfMode=document.body.dataset.pdf||'merge'")
+assert "dataset.start" in app and "dataset.pdf" in app
+
+FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + "</p>"
+app = app.replace('<footer class="band"><div class="wrap">', f'<footer class="band"><div class="wrap">{FOOT_LINKS}')
+
+SEO_CSS = "<style>.seo h2{font-size:26px;margin-top:1.2em}.seo p,.seo li{max-width:72ch}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{font-weight:600;cursor:pointer}.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}blockquote{margin:12px 0;padding:12px 16px;background:var(--grid);border-left:4px solid var(--acc)}</style>"
+
+def head(title, desc, path, extra=""):
+    url = SITE + "/" + path
+    gsc = f'<meta name="google-site-verification" content="{E(GSC)}">' if GSC else ""
+    return (f"<title>{E(title)}</title>\n<meta name=\"description\" content=\"{E(desc)}\">\n<link rel=\"canonical\" href=\"{url}\">"
+            f"<meta property=\"og:type\" content=\"website\"><meta property=\"og:title\" content=\"{E(title)}\"><meta property=\"og:description\" content=\"{E(desc)}\">"
+            f"<meta property=\"og:url\" content=\"{url}\"><meta property=\"og:locale\" content=\"pl_PL\"><meta property=\"og:site_name\" content=\"StudentKit.pl\"><meta name=\"robots\" content=\"index,follow\">{gsc}{extra}")
+
+def set_head(page, title, desc, path, extra=""):
+    page = re.sub(r"<title>.*?</title>\n<meta name=\"claude:search\"[^>]*>\n<meta name=\"description\"[^>]*>", lambda m: head(title, desc, path, extra), page, flags=re.S)
+    return page
+
+def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
+
+def crumbs(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + p} for i, (n, p) in enumerate(items)]}
+
+def write(path, content):
+    fp = os.path.join(OUT, path, "index.html") if path else os.path.join(OUT, "index.html")
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, "w", encoding="utf-8").write(content)
+
+shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
+urls = [""]
+
+# --- strona główna ---
+home = set_head(app, "StudentKit.pl – darmowe narzędzia dla studentów: PDF, CV, kalkulatory",
+                "Darmowe narzędzia online dla studentów: połącz i kompresuj PDF, HEIC na JPG, zdjęcie do legitymacji, generator CV z RODO, kalkulator umowy zlecenie, Erasmus+, średnia ECTS, bibliografia APA.", "",
+                ld({"@context": "https://schema.org", "@type": "WebSite", "name": "StudentKit.pl", "url": SITE + "/", "inLanguage": "pl-PL"}))
+write("", home)
+
+# --- strony narzędzi ---
+for t in TOOLS:
+    p = t["slug"] + "/"; urls.append(p)
+    faq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
+    appld = {"@type": "WebApplication", "name": t["h1"], "url": SITE + "/" + p, "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "pl-PL", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}
+    extra = ld({"@context": "https://schema.org", "@graph": [appld, faq, crumbs([("StudentKit", ""), (t["h1"].split(" – ")[0], p)])]})
+    pg = set_head(app, t["title"], t["desc"], p, extra)
+    pg = pg.replace("<body>", f'<body data-start="{t["view"]}"' + (f' data-pdf="{t["pdf"]}"' if t.get("pdf") else "") + ">", 1)
+    pg = pg.replace('<section class="view band hero" id="v-start"><div class="wrap">\n<h1>', '<section class="view band hero" id="v-start"><div class="wrap">\n<h2 class="h1">', 1).replace("bez wysyłania plików.</h1>", "bez wysyłania plików.</h2>", 1)
+    pg = re.sub(rf'(<section class="view band" id="v-{t["view"]}"><div class="wrap">\n)<h2>.*?</h2>', lambda m: m.group(1) + f"<h1>{E(t['h1'])}</h1>", pg, count=1, flags=re.S)
+    rel = [x for x in TOOLS if x["slug"] != t["slug"]][:6]
+    arts = [a for a in ARTICLES if a["tool"] == t["slug"]]
+    seo = SEO_CSS + '<section class="band seo"><div class="wrap">' + "".join(f"<h2>{E(h)}</h2><p>{E(x)}</p>" for h, x in t["secs"])
+    if arts: seo += "<h2>Poradnik</h2>" + "".join(f'<p><a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"])}</a></p>' for a in arts)
+    seo += "<h2>Najczęstsze pytania</h2>" + "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in t["faq"])
+    seo += '<h2>Inne narzędzia</h2><div class="rel">' + "".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in rel) + "</div></div></section>"
+    pg = pg.replace("</main>", seo + "</main>", 1)
+    pg = pg.replace("<style>.top{", "<style>.h1{font-size:clamp(32px,5vw,50px)}.top{", 1)
+    write(p, pg)
+
+# --- poradnik ---
+SHELL_HEAD = src.split("</head>")[0] + "</head>"
+shell_css = re.search(r"<style>\n\.top\{.*?</style>", src, re.S).group(0)
+def shell(title, desc, path, body, extra=""):
+    h = set_head(SHELL_HEAD, title, desc, path, extra)
+    return (h + "<body>" + shell_css + f'<header class="top"><div class="wrap"><a class="logo" href="{BASE}">Student<b>Kit</b>.pl</a><nav class="nav">{nav}</nav></div></header>'
+            + SEO_CSS + f'<main class="band seo"><div class="wrap">{body}</div></main><footer class="band" style="border-top:1px solid var(--line);color:var(--mute);font-size:14px"><div class="wrap">{FOOT_LINKS}StudentKit.pl – darmowe narzędzia dla studentów.</div></footer></body></html>')
+
+TOOL_BY = {t["slug"]: t for t in TOOLS}
+for a in ARTICLES:
+    p = f"poradnik/{a['slug']}/"; urls.append(p)
+    tool = TOOL_BY[a["tool"]]
+    body = f'<p class="small mute"><a href="{BASE}">StudentKit</a> › <a href="{BASE}poradnik/">Poradnik</a></p><h1>{E(a["title"])}</h1><p class="mute">{E(a["desc"])}</p>'
+    body += f'<p><a class="btn" style="display:inline-block;text-decoration:none" href="{BASE}{tool["slug"]}/">Otwórz: {E(tool["h1"].split(" – ")[0].split(":")[0])} →</a></p>'
+    body += "".join(f"<h2>{E(h)}</h2>" + (x if x.startswith("<") else f"<p>{E(x)}</p>") for h, x in a["body"])
+    body += f'<p style="margin-top:28px"><a class="btn" style="display:inline-block;text-decoration:none" href="{BASE}{tool["slug"]}/">Przejdź do narzędzia →</a></p><p class="small mute">Aktualizacja: {TODAY}. Treść ma charakter informacyjny.</p>'
+    extra = ld({"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "pl-PL", "datePublished": TODAY, "dateModified": TODAY, "author": {"@type": "Organization", "name": "StudentKit.pl"}, "mainEntityOfPage": SITE + "/" + p}, crumbs([("StudentKit", ""), ("Poradnik", "poradnik/"), (a["title"], p)])]})
+    write(p, shell(a["title"] + " | StudentKit", a["desc"], p, body, extra))
+
+urls.append("poradnik/")
+idx = '<h1>Poradnik studenta</h1><p class="mute">Praktyczne odpowiedzi: umowy, stypendia, CV, PDF, średnia.</p>' + "".join(f'<h2><a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"])}</a></h2><p>{E(a["desc"])}</p>' for a in ARTICLES)
+write("poradnik/", shell("Poradnik studenta – umowa zlecenie, Erasmus, CV, PDF | StudentKit", "Poradniki dla studentów: umowa zlecenie 2026, stawki Erasmus+, klauzula RODO w CV, łączenie PDF, średnia ważona ECTS.", "poradnik/", idx))
+
+# --- sitemap, robots, 404 ---
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+open(f"{OUT}/sitemap.xml", "w").write(sm)
+open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+open(f"{OUT}/404.html", "w", encoding="utf-8").write(shell("Nie znaleziono strony | StudentKit", "Strona nie istnieje.", "404", f'<h1>Nie ma takiej strony</h1><p><a href="{BASE}">Wróć na stronę główną</a></p>').replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">'))
+open(f"{OUT}/.nojekyll", "w").write("")
+if os.environ.get("CNAME"): open(f"{OUT}/CNAME", "w").write(os.environ["CNAME"])
+print(len(urls), "URL-i")
