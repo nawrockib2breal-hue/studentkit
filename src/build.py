@@ -34,7 +34,7 @@ app = app.replace("window.scrollTo(0,0);", "")
 app = app.replace("let pdfMode='merge'", "let pdfMode=document.body.dataset.pdf||'merge'")
 assert "dataset.start" in app and "dataset.pdf" in app
 
-FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + f'</p><p><a href="{BASE}regulamin/">Regulamin</a> · <a href="{BASE}polityka-prywatnosci/">Polityka prywatności</a></p>'
+FOOT_LINKS = "<p>" + " · ".join(f'<a href="{BASE}{x["slug"]}/">{E(x["h1"].split(" – ")[0].split(":")[0])}</a>' for x in TOOLS) + "</p><p>" + " · ".join(f'<a href="{BASE}poradnik/{a["slug"]}/">{E(a["title"].split(" – ")[0])}</a>' for a in ARTICLES) + f'</p><p><a href="{BASE}regulamin/">Regulamin</a> · <a href="{BASE}polityka-prywatnosci/">Polityka prywatności</a> · Kontakt: <a href="mailto:kontakt@studentkit.pl">kontakt@studentkit.pl</a></p><p>NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa · KRS 0001258594 · NIP 5273231238</p>'
 app = app.replace('<footer class="band"><div class="wrap">', f'<footer class="band"><div class="wrap">{FOOT_LINKS}')
 
 SEO_CSS = "<style>.seo h2{font-size:26px;margin-top:1.2em}.seo p,.seo li{max-width:72ch}.seo details{border-bottom:1px solid var(--line);padding:12px 0}.seo summary{font-weight:600;cursor:pointer}.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}blockquote{margin:12px 0;padding:12px 16px;background:var(--grid);border-left:4px solid var(--acc)}</style>"
@@ -98,7 +98,7 @@ def shell(title, desc, path, body, extra=""):
             + SEO_CSS + f'<main class="band seo"><div class="wrap">{body}</div></main><footer class="band" style="border-top:1px solid var(--line);color:var(--mute);font-size:14px"><div class="wrap">{FOOT_LINKS}StudentKit.pl – darmowe narzędzia dla studentów.</div></footer></body></html>')
 
 # --- strony prawne ---
-FIRMA = "NAWROCKI VENTURES sp. z o.o., KRS 0001258594, NIP 5273231238, adres siedziby zgodny z wpisem w KRS"
+FIRMA = "NAWROCKI VENTURES sp. z o.o., ul. Grzybowska 61B, Warszawa, KRS 0001258594, NIP 5273231238"
 MAIL = os.environ.get("SK_MAIL", "kontakt@studentkit.pl")
 REG = f"""<h1>Regulamin StudentKit.pl</h1><p>Obowiązuje od 9 grudnia 2026 r.</p>
 <h2>1. Usługodawca</h2><p>Serwis StudentKit.pl prowadzi {FIRMA}. Kontakt: <a href="mailto:{MAIL}">{MAIL}</a>.</p>

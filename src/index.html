@@ -252,6 +252,7 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 
 @media(max-width:900px){.cvwrap{grid-template-columns:minmax(0,1fr)}.paper{font-size:clamp(6px,1.9vw,12px)!important}}
 @media print{body.pcv #cvPaper .ph.empty{display:none!important}body.pcv *{visibility:hidden}body.pcv #cvPaper,body.pcv #cvPaper *{visibility:visible}body.pcv #cvPaper{position:fixed;inset:0;max-width:none;box-shadow:none;font-size:10.5pt!important;aspect-ratio:auto;height:100%}@page{size:A4;margin:0}}
+@media print{#cvPaper.locked>*{display:none!important}#cvPaper.locked::after{content:"Ten styl jest płatny. Odblokuj go na studentkit.pl";transform:none;color:#000;font-size:18pt}}
 @media print{body.pdoc>*{display:none!important}body.pdoc>#printDoc{display:block!important}}
 @media print{body.pslides>*{display:none!important}body.pslides>#printSlides{display:block!important}}
 </style>
@@ -572,7 +573,7 @@ const TPL=[['klasyczny','Klasyczny','Każdy kierunek','#d4213d'],['lex','Lex','P
 const PREM=[['temida','Temida','Prawo, administracja'],['eskulap','Eskulap','Medycyna, farmacja'],['cyber','Cyberpunk','IT, gamedev'],['dab','Dąb','Finanse, doradztwo, tradycyjne'],['komiks','Komiks','Kreatywne, media'],['akwarela','Akwarela','Pedagogika, psychologia, sztuka']];
 const SIDE2=['cyber'];
 const SIDE=['medica','ledger','term','soft','puls','cyber'];
-const tplBtn=(t,pr)=>`<button class="tpl" data-t="${t[0]}">${pr?`<em class="prem">${payOn()?'2,99 zł':'Premium'}</em>`:''}<div class="mini"><div class="paper"></div></div><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`;
+const tplBtn=(t,pr)=>`<button class="tpl" data-t="${t[0]}">${pr?`<em class="prem">${payOn()&&!(store.get('pakiet',false)||(store.get('owned',[])||[]).includes(t[0]))?'2,99 zł':'Premium'}</em>`:''}<div class="mini"><div class="paper"></div></div><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`;
 $('#cvTpls').innerHTML=`<h3 class="tplh">Style premium</h3><div class="tpls">${PREM.map(t=>tplBtn(t,1)).join('')}</div><h3 class="tplh">Klasyczne</h3><div class="tpls">${TPL.map(t=>tplBtn(t,0)).join('')}</div>`;
 $('#cvTpls').onclick=e=>{const b=e.target.closest('.tpl');if(!b)return;cv.tpl=b.dataset.t;store.set('cv',cv);cvRender()};
 const ICO={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',miasto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'};
@@ -617,12 +618,17 @@ const toast=m=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='t
 function openPaywall(t){$('#pwOne').hidden=!PREMSET.has(t);$('#pwName').textContent=(PREM.find(p=>p[0]===t)||[])[1]||'';$('#paywall').hidden=false;$('#paywall').dataset.t=t}
 $('#pwClose').onclick=()=>$('#paywall').hidden=true;
 $('#paywall').onclick=e=>{if(e.target.id==='paywall')$('#paywall').hidden=true};
-const goPay=(kind)=>{store.set('pending',{t:$('#paywall').dataset.t,kind,at:Date.now()});location.href=PAY[kind]};
+const goPay=(kind)=>{const t=$('#paywall').dataset.t;store.set('pending',{t,kind,at:Date.now()});location.href=PAY[kind]+(kind==='cv'&&t?'?client_reference_id='+encodeURIComponent(t):'')};
 $('#pwOne').onclick=()=>goPay('cv');$('#pwAll').onclick=()=>goPay('pakiet');
-(()=>{const q=new URLSearchParams(location.search);if(q.get('platnosc')!=='ok')return;const p=q.get('p'),pend=store.get('pending',null);
- if(p==='pakiet'){store.set('pakiet',true);toast('Dziękujemy! Pakiet Premium odblokowany.')}
- else if(p==='cv'&&pend&&pend.t){const o=store.get('owned',[])||[];if(!o.includes(pend.t))o.push(pend.t);store.set('owned',o);cv.tpl=pend.t;store.set('cv',cv);toast('Dziękujemy! Styl odblokowany.')}
- store.set('pending',null);history.replaceState(null,'',location.pathname+location.hash)})();
+const UNLOCK_URL='https://wkjtsvtgjlasolphncwg.supabase.co/functions/v1/studentkit-unlock';
+const grant=(sku,tpl)=>{if(sku==='bundle'){store.set('pakiet',true)}else if(tpl){const o=store.get('owned',[])||[];if(!o.includes(tpl))o.push(tpl);store.set('owned',o);cv.tpl=tpl;store.set('cv',cv)}};
+(async()=>{const q=new URLSearchParams(location.search);let sid=q.get('session_id');if(q.get('platnosc')==='ok'&&sid){store.set('sid',sid);history.replaceState(null,'',location.pathname+location.hash)}else sid=store.get('sid',null);if(!sid)return;
+ toast('Sprawdzamy płatność…');
+ try{const r=await fetch(UNLOCK_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({session_id:sid})});const d=await r.json();
+  if(d.ok||['not_paid','limit','bad_session','no_template'].includes(d.error))store.set('sid',null);
+  if(d.ok){grant(d.sku,d.tpl);store.set('pending',null);cvRender();toast(d.sku==='bundle'?'Dziękujemy! Pakiet Premium odblokowany.':'Dziękujemy! Styl odblokowany.')}
+  else toast(d.error==='limit'?'Ten zakup był już użyty na kilku urządzeniach. Napisz do nas: kontakt@studentkit.pl':'Nie udało się potwierdzić płatności. Odśwież stronę za chwilę albo napisz: kontakt@studentkit.pl')}
+ catch(e){toast('Brak połączenia. Odśwież stronę, a dostęp się odblokuje.')}})();
 
 /* ---------- ATS ---------- */
 const STOP=new Set('poszukujemy szukamy język języka dołącz oraz albo także jako przez przy jest będzie będą mamy oferujemy oczekujemy wymagania wymagamy obowiązki zakres twoje twój twoja nasz nasza nasze naszej naszego naszym który która które których firma firmy firmie pracy praca pracę zespole zespołu osoba osoby kandydat kandydata kandydatów mile widziane widziana lub dla oraz się nie tak ich jej jego ten tej tym tego się będziesz możliwość umowa umowy wynagrodzenie benefity aplikuj aplikacji dzień dni roku lat polsce warszawie także także również bardzo dobry dobra dobrej znajomość znajomości umiejętność umiejętności doświadczenie doświadczenia minimum około the and with for you our your will are have from this that'.split(' '));
