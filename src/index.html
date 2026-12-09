@@ -136,10 +136,10 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 .asys{margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--grid)}.asys summary{cursor:pointer;font-weight:700;color:var(--acc2)}
 .aspkt{display:flex;flex-direction:column;gap:6px;margin-top:4px}.aspkt button{text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;color:var(--ink);min-height:40px}.aspkt button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
 .paper .bl{list-style:disc;padding-left:1.15em;margin:.15em 0 0}.paper .bl li{margin-bottom:.1em}
-.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 22px}
-.tpl{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:56px;color:var(--ink)}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0 26px}
+.tpl{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:left;padding:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:56px;color:var(--ink)}
 .tpl.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent)}
-.tpl i{flex:none;width:30px;height:40px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.tpl .mini{position:relative;width:100%;aspect-ratio:210/297;overflow:hidden;border-radius:6px;container-type:inline-size;background:#fff;box-shadow:0 2px 10px rgba(14,26,58,.12)}.tpl .mini .paper{position:absolute;top:0;left:0;width:600px;max-width:none;font-size:9.5px!important;transform-origin:0 0;transform:scale(.25);box-shadow:none;pointer-events:none}.tpl:hover .mini{box-shadow:0 6px 18px rgba(14,26,58,.22)}.tpl span{padding:0 4px 4px}
 .tpl b{display:block;font-size:14px}.tpl small{color:var(--mute);font-size:12px}
 /* --- papier: wspólna struktura --- */
 .paper{--a:#d4213d;--h:#13242e;--m:#666;--sb:transparent;--si:inherit;--f:Inter,system-ui,sans-serif;--hf:var(--f);
@@ -208,7 +208,7 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 /* 15 ATS – prosty, jednokolumnowy, czytelny dla systemów */
 .t-ats{--a:#111;--h:#111;--m:#444;--f:Arial,Helvetica,sans-serif;font-size:clamp(8px,1.15vw,12.5px)}.t-ats h1{font-weight:700;font-size:2.1em}.t-ats .pos{color:#111}.t-ats h4{border-bottom:1px solid #111;letter-spacing:.04em}.t-ats .chips{display:block}.t-ats .chips span{background:none;padding:0;border-radius:0}.t-ats .chips span:not(:last-child)::after{content:", "}.t-ats .ph,.t-ats svg{display:none!important}
 @media(max-width:900px){.cvwrap{grid-template-columns:minmax(0,1fr)}.paper{font-size:clamp(6px,1.9vw,12px)!important}}
-@media print{body.pcv *{visibility:hidden}body.pcv #cvPaper,body.pcv #cvPaper *{visibility:visible}body.pcv #cvPaper{position:fixed;inset:0;max-width:none;box-shadow:none;font-size:10.5pt!important;aspect-ratio:auto;height:100%}@page{size:A4;margin:0}}
+@media print{body.pcv #cvPaper .ph.empty{display:none!important}body.pcv *{visibility:hidden}body.pcv #cvPaper,body.pcv #cvPaper *{visibility:visible}body.pcv #cvPaper{position:fixed;inset:0;max-width:none;box-shadow:none;font-size:10.5pt!important;aspect-ratio:auto;height:100%}@page{size:A4;margin:0}}
 @media print{body.pdoc>*{display:none!important}body.pdoc>#printDoc{display:block!important}}
 @media print{body.pslides>*{display:none!important}body.pslides>#printSlides{display:block!important}}
 </style>
@@ -216,6 +216,7 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 <h2>Generator CV z klauzulą RODO</h2>
 <p class="mute">Wybierz szablon pod swój kierunek i wypełnij pola. Podgląd zmienia się na bieżąco, dane zapisują się w tej przeglądarce. „Pobierz PDF” otworzy okno drukowania: wybierz „Zapisz jako PDF” i włącz „Grafika tła”.</p>
 <div class="tpls" id="cvTpls"></div>
+<p class="note" id="cvDemoNote" style="margin:-8px 0 18px">To przykład. Zacznij wpisywać swoje dane, a podgląd zmieni się na Twoje CV.</p>
 <div class="cvwrap">
 <div class="card" id="cvForm">
  <div class="two" style="gap:10px"><div><label for="cv-imie">Imię</label><input id="cv-imie"></div><div><label for="cv-nazwisko">Nazwisko</label><input id="cv-nazwisko"></div></div>
@@ -481,26 +482,28 @@ let cv=store.get('cv',{rodo:'1'}),cvFoto=store.get('cvfoto','');
 const DEMO={imie:'Anna',nazwisko:'Kowalska',stan:'Stażystka w dziale marketingu',mail:'anna.kowalska@example.com',tel:'+48 600 000 000',miasto:'Warszawa',link:'linkedin.com/in/annakowalska',omnie:'Studentka II roku zarządzania. Interesuję się marketingiem internetowym i analizą danych. Szukam płatnego stażu, na którym rozwinę umiejętności prowadzenia kampanii.',dosw:'07.2025–09.2025 | Asystentka ds. social media | Agencja Przykład\nPrzygotowanie 40+ postów miesięcznie, raporty zasięgów w Meta Business Suite.\n\n2024–2025 | Kelnerka | Kawiarnia Przykładowa\nObsługa klientów, rozliczanie kasy.',edu:'2024–obecnie | Zarządzanie, studia I stopnia | Uczelnia Przykładowa w Warszawie\n\n2020–2024 | Liceum Ogólnokształcące, profil matematyczny',umiej:'Canva 5, Excel 4, Google Analytics 4 3, Meta Ads 3, Copywriting 4',jez:'polski – ojczysty, angielski – C1, niemiecki – A2',zaint:'fotografia, bieganie, podcasty biznesowe',rodo:'1',firma:''};
 const RODO1='Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).';
 const blocks=t=>(t||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const [h,...r]=b.split('\n');const p=h.split('|').map(s=>s.trim());const li=r.filter(x=>/^\s*[-•]/.test(x)),tx=r.filter(x=>!/^\s*[-•]/.test(x));return `<div class="it"><b>${esc(p[1]||p[0])}${p[2]?' · '+esc(p[2]):''}</b>${p[1]?`<em>${esc(p[0])}</em>`:''}${tx.length?`<p>${esc(tx.join(' '))}</p>`:''}${li.length?`<ul class="bl">${li.map(x=>`<li>${esc(x.replace(/^\s*[-•]\s*/,''))}</li>`).join('')}</ul>`:''}</div>`}).join('');
+const PHSVG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><rect width="100" height="120" fill="#dfe5ef"/><circle cx="50" cy="46" r="20" fill="#a9b6cc"/><path d="M14 120c4-26 19-38 36-38s32 12 36 38z" fill="#a9b6cc"/></svg>');
+const cvEmpty=()=>!['imie','nazwisko','stan','omnie','dosw','edu'].some(k=>(cv[k]||'').trim());
 const TPL=[['klasyczny','Klasyczny','Każdy kierunek','#d4213d'],['lex','Lex','Prawo, administracja','#1b2a4a'],['medica','Medica','Medycyna, farmacja','#0f766e'],['brand','Brand','Marketing, media','linear-gradient(120deg,#ff4d6d,#ff9f1c)'],['ledger','Ledger','Ekonomia, finanse','#15803d'],['term','Terminal','IT, informatyka','#0f172a'],['atelier','Atelier','Design, sztuka','#2b50aa'],['blue','Blueprint','Architektura, inżynieria','#1e3a8a'],['soft','Soft','Psychologia, pedagogika','#a78bfa'],['nordic','Nordic','Minimalistyczny','#111'],['puls','Puls','Duże zdjęcie, każdy kierunek','#c2185b'],['timeline','Timeline','Oś czasu doświadczenia','#0d9488'],['kontrast','Kontrast','Odważny, kreatywny','#ffd400'],['aurora','Aurora','Nowoczesny gradient','linear-gradient(120deg,#6d28d9,#06b6d4)'],['ats','ATS Pro','Najlepiej czytany przez systemy rekrutacyjne','#fff;box-shadow:inset 0 0 0 2px #111']];
 const SIDE=['medica','ledger','term','soft','puls'];
-$('#cvTpls').innerHTML=TPL.map(t=>`<button class="tpl" data-t="${t[0]}"><i style="background:${t[3]}"></i><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('');
+$('#cvTpls').innerHTML=TPL.map(t=>`<button class="tpl" data-t="${t[0]}"><div class="mini"><div class="paper"></div></div><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('');
 $('#cvTpls').onclick=e=>{const b=e.target.closest('.tpl');if(!b)return;cv.tpl=b.dataset.t;store.set('cv',cv);cvRender()};
 const ICO={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',miasto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'};
 const LV={a1:1,a2:2,b1:3,b2:4,c1:5,c2:6};
-function cvRender(){const v=cv,t=v.tpl||'klasyczny';const sec=(n,h)=>h?`<h4>${n}</h4>${h}`:'';const arr=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+function cvRender(){const demo=cvEmpty();const v=demo?{...DEMO,tpl:cv.tpl,fk:cv.fk,fr:cv.fr,rodo:cv.rodo||'1'}:cv;renderPaper($('#cvPaper'),v,cv.tpl||'klasyczny',cvFoto||PHSVG,!cvFoto);$('#cvDemoNote').hidden=!demo;$$('#cvTpls .tpl').forEach(b=>b.classList.toggle('on',b.dataset.t===(cv.tpl||'klasyczny')))}
+function renderPaper(p,v,t,foto,phEmpty){const sec=(n,h)=>h?`<h4>${n}</h4>${h}`:'';const arr=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
  const sk=arr(v.umiej),lev=sk.map(x=>x.match(/^(.*?)\s*[:(]?\s*([1-5])\s*(\/\s*5)?\)?$/));
  const skills=!sk.length?'':lev.some(Boolean)&&t!=='ats'?`<div class="bars">${sk.map((x,i)=>{const m=lev[i];const nm=m?m[1]:x,l=m?+m[2]:3;return `<div><span>${esc(nm)}</span><i><b style="width:${l*20}%"></b></i></div>`}).join('')}</div>`:`<div class="chips">${sk.map(x=>`<span>${esc(x.replace(/\s*[:(]?\s*[1-5]\s*(\/\s*5)?\)?$/,''))}</span>`).join('')}</div>`;
  const langs=arr(v.jez).length?`<ul class="lng">${arr(v.jez).map(x=>{const m=x.match(/\b([ABC][12])\b/i);const n=/ojczyst|native/i.test(x)?6:m?LV[m[1].toLowerCase()]:0;return `<li><span>${esc(x)}</span>${n&&t!=='ats'?`<span class="dots">${[1,2,3,4,5,6].map(k=>`<u class="${k<=n?'f':''}"></u>`).join('')}</span>`:''}</li>`}).join('')}</ul>`:'';
  const firma=v.firma?esc(v.firma):'przyszłego pracodawcę';
  const rodo=v.rodo==='0'?'':esc(RODO1)+(v.rodo==='2'?` Wyrażam również zgodę na przetwarzanie przez ${firma} danych osobowych na potrzeby przyszłych rekrutacji.`:'');
  const K=[['mail',v.mail],['tel',v.tel],['miasto',v.miasto],['link',v.link]].filter(x=>x[1]);
- const side=SIDE.includes(t),ph=cvFoto&&t!=='ats'?`<div class="ph ${v.fk||'kolo'} ${v.fr||'m'}"><img src="${cvFoto}" alt=""></div>`:'';
- const p=$('#cvPaper');p.className='paper t-'+t+(side?' side':'');
+ const side=SIDE.includes(t),ph=foto&&t!=='ats'?`<div class="ph ${v.fk||'kolo'} ${v.fr||'m'}${phEmpty?' empty':''}"><img src="${foto}" alt=""></div>`:'';
+ p.className='paper t-'+t+(side?' side':'');
  p.innerHTML=`<div class="hd">${side?'':ph}<div><h1>${esc(v.imie||'Imię')} ${esc(v.nazwisko||'Nazwisko')}</h1><div class="pos">${esc(v.stan||'')}</div><div class="ct">${K.map(([k,x])=>`<span>${ICO[k]}${esc(x)}</span>`).join('')}</div></div>${t==='aurora'?'':''}</div>
  <div class="bd"><aside class="sd">${side?ph:''}<div class="kon">${sec('Kontakt',K.length?`<ul>${K.map(([k,x])=>`<li>${ICO[k]}<span>${esc(x)}</span></li>`).join('')}</ul>`:'')}</div>${sec('Umiejętności',skills)}${sec('Języki',langs)}${sec('Zainteresowania',v.zaint?`<p>${esc(v.zaint)}</p>`:'')}</aside>
  <div class="mn">${sec('O mnie',v.omnie?`<p>${esc(v.omnie)}</p>`:'')}${sec('Doświadczenie zawodowe',blocks(v.dosw))}${sec('Wykształcenie',blocks(v.edu))}</div></div><div class="rodo">${rodo}</div>`;
- if(t==='aurora'){const hd=p.querySelector('.hd'),phd=hd.querySelector('.ph');if(phd)hd.appendChild(phd)}
- $$('#cvTpls .tpl').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+ if(t==='aurora'){const hd=p.querySelector('.hd'),phd=hd.querySelector('.ph');if(phd)hd.appendChild(phd)}}
 function cvFill(){CVF.forEach(k=>$('#cv-'+k).value=cv[k]??({rodo:'1',fk:'kolo',fr:'m'}[k]||''));cvRender()}
 CVF.forEach(k=>$('#cv-'+k).addEventListener('input',e=>{cv[k]=e.target.value;store.set('cv',cv);cvRender()}));
 $('#cv-foto').onchange=async e=>{const f=e.target.files[0];if(!f)return;const im=await loadImg(await toBitmapSrc(f));const c=document.createElement('canvas');const s=Math.min(1,400/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cvFoto=c.toDataURL('image/jpeg',.85);store.set('cvfoto',cvFoto);cvRender()};
@@ -508,6 +511,8 @@ $('#cv-fdel').onclick=()=>{cvFoto='';store.set('cvfoto','');$('#cv-foto').value=
 $('#cvDemo').onclick=()=>{cv={...DEMO,tpl:cv.tpl};store.set('cv',cv);cvFill()};
 $('#cvReset').onclick=()=>{cv={rodo:'1',tpl:cv.tpl};cvFoto='';store.set('cv',cv);store.set('cvfoto','');cvFill()};
 $('#cvPrint').onclick=()=>printAs('pcv');
+$$('#cvTpls .tpl').forEach(b=>renderPaper(b.querySelector('.paper'),{...DEMO,fk:'kolo',fr:'m',rodo:'1'},b.dataset.t,PHSVG,true));
+const miniRO=new ResizeObserver(es=>es.forEach(e=>{e.target.querySelector('.paper').style.transform=`scale(${e.contentRect.width/600})`}));$$('#cvTpls .mini').forEach(m=>miniRO.observe(m));
 cvFill();
 
 /* ---------- ATS ---------- */
