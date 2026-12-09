@@ -1,8 +1,8 @@
 import os, re, json, html, sys, shutil, datetime
 from content import TOOLS, ARTICLES
 
-SITE = os.environ.get("SITE", "https://nawrockib2breal-hue.github.io/studentkit").rstrip("/")
-BASE = os.environ.get("BASE", "/studentkit/")
+SITE = os.environ.get("SITE", "https://studentkit.pl").rstrip("/")
+BASE = os.environ.get("BASE", "/")
 GSC = os.environ.get("GSC", "")  # google-site-verification content
 OUT = "dist"
 TODAY = datetime.date.today().isoformat()
@@ -117,5 +117,5 @@ open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/
 open(f"{OUT}/404.html", "w", encoding="utf-8").write(shell("Nie znaleziono strony | StudentKit", "Strona nie istnieje.", "404", f'<h1>Nie ma takiej strony</h1><p><a href="{BASE}">Wróć na stronę główną</a></p>').replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">'))
 open(f"{OUT}/.nojekyll", "w").write("")
 shutil.copy("logo.svg", OUT); shutil.copy("og.png", OUT)
-if os.environ.get("CNAME"): open(f"{OUT}/CNAME", "w").write(os.environ["CNAME"])
+open(f"{OUT}/CNAME", "w").write(os.environ.get("CNAME", "studentkit.pl"))
 print(len(urls), "URL-i")
