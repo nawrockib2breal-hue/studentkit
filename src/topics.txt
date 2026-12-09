@@ -1,13 +1,31 @@
-jak napisać list motywacyjny na praktyki – wzór dla studenta|generator-cv
+jak napisać cv – krok po kroku dla studenta|generator-cv
+jak napisać cv do pracy – gotowy wzór za darmo|generator-cv
+cv dla studenta bez doświadczenia – wzór i przykłady|szablony-cv
+cv na praktyki studenckie – co wpisać|generator-cv
+kreator cv za darmo – bez rejestracji i znaku wodnego|generator-cv
+jak napisać list motywacyjny – wzór dla studenta|generator-cv
+pdf na word za darmo – jak edytować pdf|pdf-na-word
+pdf na jpg online – jak zamienić strony pdf na obrazy|pdf-na-jpg
+pdf na png – jak zapisać stronę pdf jako obraz|pdf-na-jpg
+prezentacja na obronę pracy dyplomowej – struktura i przykład|generator-prezentacji
+prezentacja na studia – przykład i zasady|generator-prezentacji
+prezentacja na telefonie – jak zrobić za darmo|generator-prezentacji
+prezentacja do pdf – jak zapisać i wysłać|generator-prezentacji
+praca licencjacka ile stron – wymagania uczelni|licznik-znakow
+praca licencjacka wzór – struktura rozdziałów|generator-bibliografii
+praca licencjacka okładka – strona tytułowa wzór|generator-bibliografii
+stypendium socjalne – progi dochodu i dokumenty|kalkulator-sredniej
+stypendium rektora – jaka średnia wystarczy|kalkulator-sredniej
+student umowa zlecenie – składki zus|kalkulator-umowy-zlecenie
+student na umowie zlecenie a ubezpieczenie zdrowotne|kalkulator-umowy-zlecenie
+student na umowie o pracę – jakie składki|kalkulator-umowy-zlecenie
 cv bez doświadczenia – jak napisać pierwsze cv na studiach|szablony-cv
 jak zmniejszyć pdf do 2 mb – usos i e-mail|kompresja-pdf
 jak zamienić word na pdf na telefonie|word-na-pdf
-pdf na word za darmo – jak edytować pdf|pdf-na-word
 heic na jpg – jak otworzyć zdjęcia z iphone na windows|heic-na-jpg
 zdjęcie do legitymacji studenckiej – wymagania i jak zrobić samemu|zdjecie-do-legitymacji
 jak zrobić dobrą prezentację na zajęcia – 10 zasad|generator-prezentacji
 prezentacja maturalna i na studia – struktura krok po kroku|generator-prezentacji
-stypendium rektora – jaka średnia i jak złożyć wniosek|kalkulator-sredniej
 stypendium socjalne dla studenta – progi dochodu i dokumenty|kalkulator-erasmus
 erasmus praktyki – jak znaleźć praktykę za granicą|kalkulator-erasmus
 erasmus – jakie dokumenty i learning agreement krok po kroku|kalkulator-erasmus
