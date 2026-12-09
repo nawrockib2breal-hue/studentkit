@@ -24,7 +24,7 @@ app = app.replace('<nav class="nav" id="nav"></nav>', f'<nav class="nav" id="nav
 app = app.replace('<div class="tiles" id="tiles"></div>', f'<div class="tiles" id="tiles">{tiles}</div>')
 app = re.sub(r"\$\('#nav'\)\.innerHTML=.*?\n", "\n", app)
 app = re.sub(r"\$\('#tiles'\)\.innerHTML=.*?\n", "\n", app)
-app = app.replace('<a class="logo" href="#start">', f'<a class="logo" href="{BASE}">')
+app = app.replace('<a class="logo" href="#start">', f'<a class="logo" href="{BASE}"><img src="{BASE}logo.svg" alt="" width="30" height="30">')
 app = app.replace("location.hash.slice(1)||'start'", "location.hash.slice(1)||document.body.dataset.start||'start'")
 app = re.sub(r";document\.title=.*?'StudentKit\.pl'\}", "}", app)
 app = app.replace("window.scrollTo(0,0);", "")
@@ -41,7 +41,7 @@ def head(title, desc, path, extra=""):
     gsc = f'<meta name="google-site-verification" content="{E(GSC)}">' if GSC else ""
     return (f"<title>{E(title)}</title>\n<meta name=\"description\" content=\"{E(desc)}\">\n<link rel=\"canonical\" href=\"{url}\">"
             f"<meta property=\"og:type\" content=\"website\"><meta property=\"og:title\" content=\"{E(title)}\"><meta property=\"og:description\" content=\"{E(desc)}\">"
-            f"<meta property=\"og:url\" content=\"{url}\"><meta property=\"og:locale\" content=\"pl_PL\"><meta property=\"og:site_name\" content=\"StudentKit.pl\"><meta name=\"robots\" content=\"index,follow\">{gsc}{extra}")
+            f"<meta property=\"og:url\" content=\"{url}\"><meta property=\"og:locale\" content=\"pl_PL\"><meta property=\"og:site_name\" content=\"StudentKit.pl\"><meta name=\"robots\" content=\"index,follow\"><meta property=\"og:image\" content=\"{SITE}/og.png\"><meta name=\"twitter:card\" content=\"summary_large_image\"><link rel=\"icon\" href=\"{BASE}logo.svg\" type=\"image/svg+xml\"><link rel=\"apple-touch-icon\" href=\"{BASE}og.png\">{gsc}{extra}")
 
 def set_head(page, title, desc, path, extra=""):
     page = re.sub(r"<title>.*?</title>\n<meta name=\"claude:search\"[^>]*>\n<meta name=\"description\"[^>]*>", lambda m: head(title, desc, path, extra), page, flags=re.S)
@@ -91,7 +91,7 @@ SHELL_HEAD = src.split("</head>")[0] + "</head>"
 shell_css = re.search(r"<style>\n\.top\{.*?</style>", src, re.S).group(0)
 def shell(title, desc, path, body, extra=""):
     h = set_head(SHELL_HEAD, title, desc, path, extra)
-    return (h + "<body>" + shell_css + f'<header class="top"><div class="wrap"><a class="logo" href="{BASE}">Student<b>Kit</b>.pl</a><nav class="nav">{nav}</nav></div></header>'
+    return (h + "<body>" + shell_css + f'<header class="top"><div class="wrap"><a class="logo" href="{BASE}"><img src="{BASE}logo.svg" alt="" width="30" height="30">Student<b>Kit</b>.pl</a><nav class="nav">{nav}</nav></div></header>'
             + SEO_CSS + f'<main class="band seo"><div class="wrap">{body}</div></main><footer class="band" style="border-top:1px solid var(--line);color:var(--mute);font-size:14px"><div class="wrap">{FOOT_LINKS}StudentKit.pl – darmowe narzędzia dla studentów.</div></footer></body></html>')
 
 TOOL_BY = {t["slug"]: t for t in TOOLS}
@@ -115,5 +115,6 @@ open(f"{OUT}/sitemap.xml", "w").write(sm)
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open(f"{OUT}/404.html", "w", encoding="utf-8").write(shell("Nie znaleziono strony | StudentKit", "Strona nie istnieje.", "404", f'<h1>Nie ma takiej strony</h1><p><a href="{BASE}">Wróć na stronę główną</a></p>').replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">'))
 open(f"{OUT}/.nojekyll", "w").write("")
+shutil.copy("logo.svg", OUT); shutil.copy("og.png", OUT)
 if os.environ.get("CNAME"): open(f"{OUT}/CNAME", "w").write(os.environ["CNAME"])
 print(len(urls), "URL-i")
