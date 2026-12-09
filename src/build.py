@@ -9,7 +9,7 @@ TODAY = datetime.date.today().isoformat()
 E = html.escape
 
 src = open("index.html", encoding="utf-8").read()
-VIEW_SLUG = {"pdf": "polacz-pdf", "obrazy": "kompresja-zdjec", "zdjecie": "zdjecie-do-legitymacji", "cv": "generator-cv",
+VIEW_SLUG = {"pdf": "polacz-pdf", "obrazy": "kompresja-zdjec", "zdjecie": "zdjecie-do-legitymacji", "cv": "generator-cv", "prezentacja": "generator-prezentacji",
              "zlecenie": "kalkulator-umowy-zlecenie", "erasmus": "kalkulator-erasmus", "srednia": "kalkulator-sredniej",
              "bibliografia": "generator-bibliografii", "znaki": "licznik-znakow"}
 
