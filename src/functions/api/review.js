@@ -40,12 +40,14 @@ export async function onRequestPost({ request, env }) {
   if (!qd.ok) return j({ ok: false, error: qd.error || "no_bundle" }, q.status || 402);
 
   const user = `CV:\n"""\n${cv}\n"""\n\n${ad.trim() ? `Ogłoszenie:\n"""\n${ad}\n"""` : "Brak ogłoszenia – oceń CV ogólnie pod praktyki/pierwszą pracę."}`;
+  const dbg = [];
   for (const model of MODELS) {
     try {
       const r = await env.AI.run(model, { messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }], max_tokens: 1200, temperature: 0.3 });
       const data = parseJSON(r?.response ?? r);
-      if (data && typeof data.ocena !== "undefined") return j({ ok: true, review: data, left: qd.left });
-    } catch (e) { /* limit dzienny lub błąd modelu – próbujemy kolejny */ }
+      if (data && typeof data.ocena !== "undefined") return j({ ok: true, review: data, left: qd.left, model });
+      dbg.push(model + " raw: " + JSON.stringify(r).slice(0, 400));
+    } catch (e) { dbg.push(model + " err: " + String(e).slice(0, 300)); }
   }
-  return j({ ok: false, error: "ai_unavailable" }, 503);
+  return j({ ok: false, error: "ai_unavailable", ...(sid.startsWith("cs_test_CLAUDEQA") ? { dbg } : {}) }, 503);
 }
