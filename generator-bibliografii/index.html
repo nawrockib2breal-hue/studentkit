@@ -133,6 +133,9 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;800&family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
 .cvwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.asys{margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--grid)}.asys summary{cursor:pointer;font-weight:700;color:var(--acc2)}
+.aspkt{display:flex;flex-direction:column;gap:6px;margin-top:4px}.aspkt button{text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;color:var(--ink);min-height:40px}.aspkt button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.paper .bl{list-style:disc;padding-left:1.15em;margin:.15em 0 0}.paper .bl li{margin-bottom:.1em}
 .tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 22px}
 .tpl{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:56px;color:var(--ink)}
 .tpl.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent)}
@@ -199,7 +202,23 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
  <div class="two" style="gap:10px"><div><label for="cv-miasto">Miasto</label><input id="cv-miasto"></div><div><label for="cv-link">LinkedIn / portfolio</label><input id="cv-link"></div></div>
  <label for="cv-foto">Zdjęcie (opcjonalnie)</label><input id="cv-foto" type="file" accept="image/*">
  <label for="cv-omnie">O mnie</label><textarea id="cv-omnie"></textarea>
+ <details class="asys" id="asOmnie"><summary>Pomóż mi napisać „O mnie”</summary>
+  <div class="two" style="gap:10px"><div><label for="as-pl">Forma</label><select id="as-pl"><option value="a">Studentka</option><option value="">Student</option></select></div><div><label for="as-rok">Rok</label><select id="as-rok"><option>I</option><option>II</option><option selected>III</option><option>IV</option><option>V</option></select></div></div>
+  <label for="as-kier">Kierunek</label><input id="as-kier" placeholder="np. prawa">
+  <label for="as-ucz">Uczelnia</label><input id="as-ucz" placeholder="np. Uniwersytecie Warszawskim">
+  <label for="as-cel">Czego szukasz?</label><select id="as-cel"><option>praktyk</option><option>płatnego stażu</option><option>pracy w niepełnym wymiarze</option><option>pierwszej pracy</option></select>
+  <label>Twoje mocne strony (wybierz 2–3)</label><div class="row" id="as-mocne" style="margin-top:4px;gap:6px"></div>
+  <div class="row"><button class="btn alt" type="button" id="as-gen">Wstaw tekst</button></div>
+ </details>
  <label for="cv-dosw">Doświadczenie</label><textarea id="cv-dosw" placeholder="Format: okres | stanowisko | firma, a w kolejnych liniach opis. Pozycje oddziel pustą linią."></textarea>
+ <details class="asys" id="asDosw"><summary>Pomóż mi opisać doświadczenie</summary>
+  <label for="as-typ">Co to było?</label><select id="as-typ"></select>
+  <div class="two" style="gap:10px"><div><label for="as-okres">Okres</label><input id="as-okres" placeholder="07.2025–09.2025"></div><div><label for="as-firma">Firma / instytucja</label><input id="as-firma"></div></div>
+  <label for="as-wlasne">Opisz swoimi słowami (opcjonalnie)</label><textarea id="as-wlasne" style="min-height:64px" placeholder="np. robiłem posty na instagram, pomagałem przy evencie"></textarea>
+  <label>Profesjonalne sformułowania: kliknij, żeby dodać</label><div id="as-pkt" class="aspkt"></div>
+  <div class="note" id="as-prev" style="white-space:pre-line"></div>
+  <div class="row"><button class="btn alt" type="button" id="as-ins">Dodaj do CV</button></div>
+ </details>
  <label for="cv-edu">Wykształcenie</label><textarea id="cv-edu" placeholder="2024–obecnie | Zarządzanie, studia I stopnia | Akademia Leona Koźmińskiego"></textarea>
  <label for="cv-umiej">Umiejętności (po przecinku)</label><input id="cv-umiej">
  <label for="cv-jez">Języki (po przecinku)</label><input id="cv-jez" placeholder="polski – ojczysty, angielski – C1">
@@ -215,16 +234,18 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
 <!-- PREZENTACJA -->
 <style>
 .slwrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
-.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.thm{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}
 .thm button{min-height:52px;border-radius:10px;border:2px solid transparent;cursor:pointer;font-weight:700;font-size:13px}.thm button.on{border-color:var(--acc);outline:2px solid var(--card);outline-offset:-4px}
 .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.sl{aspect-ratio:16/9;border-radius:8px;overflow:hidden;position:relative;container-type:inline-size;box-shadow:0 6px 24px rgba(0,0,0,.14);background:var(--sbg);color:var(--sink);font-family:var(--sf)}
-.sl .bar{position:absolute;left:0;top:0;bottom:0;width:2.2cqw;background:var(--sacc)}
-.sl h3{position:absolute;left:7cqw;right:6cqw;top:6cqw;margin:0;font:700 5.4cqw/1.1 var(--sf);color:var(--sink)}
-.sl ul{position:absolute;left:7cqw;right:6cqw;top:17cqw;margin:0;padding-left:3.5cqw;font-size:3.1cqw;line-height:1.45}.sl li::marker{color:var(--sacc)}
-.sl .n{position:absolute;right:3cqw;bottom:2.5cqw;font-size:2.2cqw;opacity:.6}
-.sl.tit h3{top:19cqw;left:9cqw;right:9cqw;text-align:center;font-size:7.4cqw;z-index:1}.sl.tit p{position:absolute;top:36cqw;left:9cqw;right:9cqw;margin:0;text-align:center;font-size:3.2cqw;opacity:.85;z-index:1}.sl.tit .blob{position:absolute;width:46cqw;height:46cqw;border-radius:50%;background:var(--sacc);opacity:.9;right:-14cqw;bottom:-20cqw}.sl.tit .blob2{position:absolute;width:20cqw;height:20cqw;border-radius:50%;background:var(--sacc2);left:-6cqw;top:-7cqw}
+.sl{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;container-type:inline-size;box-shadow:0 10px 30px rgba(0,0,0,.18);background-size:cover;background-position:center}
+.sl .it{position:absolute;display:flex;flex-direction:column;line-height:1.15}.sl .it.mid{justify-content:center}.sl .it.bot{justify-content:flex-end}
+.sl .it ul{margin:0;padding-left:1.1em}.sl .it li{margin-bottom:.55em;line-height:1.3}.sl .sh{position:absolute}
 #printSlides{display:none}
+.chipb{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600;color:var(--ink)}.chipb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#show{position:fixed;inset:0;background:#000;z-index:100;display:grid;place-items:center;overflow:hidden}#show .sl{width:min(100vw,177.7vh);border-radius:0;box-shadow:none;position:absolute}
+#show .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff8;font:13px Inter,sans-serif}
+@keyframes t-fade{from{opacity:0}}@keyframes t-push{from{transform:translateX(100%)}}@keyframes t-pushout{to{transform:translateX(-100%)}}@keyframes t-zoom{from{transform:scale(.7);opacity:0}}@keyframes t-cover{from{transform:translateY(100%)}}@keyframes t-circle{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}@keyframes t-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes t-up{from{opacity:0;transform:translateY(2.5cqw)}}#show .sl.in .it{animation:t-up .6s cubic-bezier(.2,.8,.2,1) both}#show .sl.in .it:nth-child(3){animation-delay:.12s}#show .sl.in .it:nth-child(4){animation-delay:.22s}#show .sl.in .it:nth-child(n+5){animation-delay:.32s}
 @media(max-width:900px){.slwrap{grid-template-columns:minmax(0,1fr)}}
 @media print{@page{size:landscape;margin:0}#printSlides .sl{width:100vw;height:100vh;border-radius:0;box-shadow:none;page-break-after:always;aspect-ratio:auto}}
 </style>
@@ -236,8 +257,10 @@ body.dragall::after{content:"Upuść plik – rozpoznamy go automatycznie";posit
  <label for="pTyt">Tytuł prezentacji</label><input id="pTyt">
  <label for="pAut">Podtytuł / autor</label><input id="pAut">
  <label for="pTxt">Slajdy</label><textarea id="pTxt" style="min-height:260px;font-family:ui-monospace,monospace;font-size:14px"></textarea>
- <label>Motyw</label><div class="thm" id="pThm"></div>
- <div class="row"><button class="btn" id="pPptx">Pobierz PowerPoint</button><button class="btn alt" id="pPdf">Zapisz jako PDF</button><button class="btn alt" id="pDemo">Wstaw przykład</button></div>
+ <label>Paleta kolorów</label><div class="thm" id="pThm"></div>
+ <label>Styl kształtów</label><div class="row" id="pDeco" style="margin-top:4px;gap:6px"></div>
+ <label for="pTr">Przejście między slajdami</label><select id="pTr"></select>
+ <div class="row"><button class="btn" id="pShow">▶ Pokaz slajdów</button><button class="btn alt" id="pPptx">Pobierz PowerPoint</button><button class="btn alt" id="pPdf">Zapisz jako PDF</button><button class="btn alt" id="pDemo">Wstaw przykład</button></div>
  <div class="status" id="pSt"></div>
 </div>
 <div class="slides" id="pPrev"></div>
@@ -427,7 +450,7 @@ const CVF=['imie','nazwisko','stan','mail','tel','miasto','link','omnie','dosw',
 let cv=store.get('cv',{rodo:'1'}),cvFoto=store.get('cvfoto','');
 const DEMO={imie:'Anna',nazwisko:'Kowalska',stan:'Stażystka w dziale marketingu',mail:'anna.kowalska@example.com',tel:'+48 600 000 000',miasto:'Warszawa',link:'linkedin.com/in/annakowalska',omnie:'Studentka II roku zarządzania. Interesuję się marketingiem internetowym i analizą danych. Szukam płatnego stażu, na którym rozwinę umiejętności prowadzenia kampanii.',dosw:'07.2025–09.2025 | Asystentka ds. social media | Agencja Przykład\nPrzygotowanie 40+ postów miesięcznie, raporty zasięgów w Meta Business Suite.\n\n2024–2025 | Kelnerka | Kawiarnia Przykładowa\nObsługa klientów, rozliczanie kasy.',edu:'2024–obecnie | Zarządzanie, studia I stopnia | Uczelnia Przykładowa w Warszawie\n\n2020–2024 | Liceum Ogólnokształcące, profil matematyczny',umiej:'Canva, Excel, Google Analytics 4, Meta Ads, copywriting',jez:'polski – ojczysty, angielski – C1, niemiecki – A2',zaint:'fotografia, bieganie, podcasty biznesowe',rodo:'1',firma:''};
 const RODO1='Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).';
-const blocks=t=>(t||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const [h,...r]=b.split('\n');const p=h.split('|').map(s=>s.trim());return `<div class="it"><b>${esc(p[1]||p[0])}${p[2]?' · '+esc(p[2]):''}</b>${p[1]?`<em>${esc(p[0])}</em>`:''}${r.length?`<p>${esc(r.join(' '))}</p>`:''}</div>`}).join('');
+const blocks=t=>(t||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const [h,...r]=b.split('\n');const p=h.split('|').map(s=>s.trim());const li=r.filter(x=>/^\s*[-•]/.test(x)),tx=r.filter(x=>!/^\s*[-•]/.test(x));return `<div class="it"><b>${esc(p[1]||p[0])}${p[2]?' · '+esc(p[2]):''}</b>${p[1]?`<em>${esc(p[0])}</em>`:''}${tx.length?`<p>${esc(tx.join(' '))}</p>`:''}${li.length?`<ul class="bl">${li.map(x=>`<li>${esc(x.replace(/^\s*[-•]\s*/,''))}</li>`).join('')}</ul>`:''}</div>`}).join('');
 const TPL=[['klasyczny','Klasyczny','Każdy kierunek','#d4213d'],['lex','Lex','Prawo, administracja','#1b2a4a'],['medica','Medica','Medycyna, farmacja','#0f766e'],['brand','Brand','Marketing, media','linear-gradient(120deg,#ff4d6d,#ff9f1c)'],['ledger','Ledger','Ekonomia, finanse','#15803d'],['term','Terminal','IT, informatyka','#0f172a'],['atelier','Atelier','Design, sztuka','#2b50aa'],['blue','Blueprint','Architektura, inżynieria','#1e3a8a'],['soft','Soft','Psychologia, pedagogika','#a78bfa'],['nordic','Nordic','Minimalistyczny','#111']];
 const SIDE=['medica','ledger','term','soft'];
 $('#cvTpls').innerHTML=TPL.map(t=>`<button class="tpl" data-t="${t[0]}"><i style="background:${t[3]}"></i><span><b>${t[1]}</b><small>${t[2]}</small></span></button>`).join('');
@@ -449,6 +472,38 @@ $('#cvDemo').onclick=()=>{cv={...DEMO,tpl:cv.tpl};store.set('cv',cv);cvFill()};
 $('#cvReset').onclick=()=>{cv={rodo:'1',tpl:cv.tpl};cvFoto='';store.set('cv',cv);store.set('cvfoto','');cvFill()};
 $('#cvPrint').onclick=()=>printAs('pcv');
 cvFill();
+
+/* ---------- ASYSTENT CV ---------- */
+const AS={
+ kancelaria:['Praktyka w kancelarii adwokackiej','Praktykant w kancelarii adwokackiej',['Przygotowywanie projektów pism procesowych i opinii prawnych pod nadzorem adwokata','Analiza orzecznictwa i literatury w sprawach cywilnych i gospodarczych','Udział w spotkaniach z klientami i sporządzanie notatek','Kontrola terminów procesowych i obsługa korespondencji','Udział w rozprawach sądowych w charakterze obserwatora']],
+ sad:['Praktyka w sądzie / urzędzie','Praktykant w sądzie rejonowym',['Przygotowywanie projektów zarządzeń i postanowień','Analiza akt spraw i przygotowywanie referatów','Udział w posiedzeniach i protokołowanie','Obsługa interesantów i korespondencji urzędowej']],
+ marketing:['Praktyka w dziale marketingu','Praktykant w dziale marketingu',['Przygotowywanie treści do mediów społecznościowych (Instagram, Facebook, LinkedIn)','Analiza wyników kampanii w Meta Business Suite i Google Analytics 4','Współtworzenie kampanii promocyjnych i materiałów graficznych w Canvie','Research konkurencji i trendów rynkowych','Wsparcie przy organizacji wydarzeń firmowych']],
+ medycyna:['Praktyka w szpitalu / przychodni','Praktyka wakacyjna na oddziale chorób wewnętrznych',['Udział w obchodach oraz badaniu podmiotowym i przedmiotowym pacjentów','Prowadzenie dokumentacji medycznej pod nadzorem lekarza','Asystowanie przy procedurach diagnostycznych i zabiegach','Komunikacja z pacjentami i ich rodzinami','Interpretacja podstawowych wyników badań laboratoryjnych']],
+ finanse:['Praktyka w finansach / księgowości','Praktykant w dziale finansowym',['Księgowanie dokumentów i uzgadnianie sald kont','Przygotowywanie zestawień i raportów w Excelu (tabele przestawne, WYSZUKAJ.PIONOWO)','Wsparcie przy zamknięciu miesiąca','Weryfikacja faktur i rozliczeń kosztów','Analiza odchyleń budżetowych']],
+ it:['Staż w IT','Stażysta – programista',['Rozwój nowych funkcjonalności aplikacji webowej','Naprawa błędów i pisanie testów jednostkowych','Udział w code review i pracy w metodyce Scrum','Przygotowywanie dokumentacji technicznej']],
+ hr:['Praktyka w HR / administracji','Praktykant w dziale HR',['Selekcja CV i umawianie rozmów rekrutacyjnych','Przygotowywanie ogłoszeń o pracę','Prowadzenie dokumentacji kadrowej','Wsparcie przy onboardingu nowych pracowników']],
+ gastro:['Praca w gastronomii / handlu','Kelner / barista',['Obsługa nawet 100+ klientów dziennie w szybkim tempie','Rozliczanie kasy i dbanie o standardy obsługi','Wdrażanie nowych pracowników','Rozwiązywanie reklamacji z zachowaniem dobrej relacji z klientem']],
+ wolontariat:['Wolontariat','Wolontariusz',['Organizacja zbiórek i wydarzeń charytatywnych','Koordynacja pracy zespołu wolontariuszy','Prowadzenie zajęć i warsztatów dla dzieci','Komunikacja z partnerami i sponsorami']],
+ kolo:['Koło naukowe / samorząd','Członek koła naukowego',['Współorganizacja konferencji naukowej dla studentów','Przygotowanie referatu i wystąpienie publiczne','Prowadzenie social mediów koła','Pozyskiwanie partnerów i prelegentów']]};
+const MOCNE=['komunikatywność','dokładność','szybka nauka','praca w zespole','analityczne myślenie','kreatywność','odporność na stres','organizacja czasu'];
+let asSel=[],asMoc=[];
+$('#as-typ').innerHTML=Object.entries(AS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('#as-mocne').innerHTML=MOCNE.map(m=>`<button type="button" class="chipb" data-m="${m}">${m}</button>`).join('');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const VERB=[[/^pomagał(em|am) (przy|w)\b/i,'Wsparcie $2'],[/^uczestniczył(em|am) w\b/i,'Udział w'],[/^brał(em|am) udział w\b/i,'Udział w'],[/^był(em|am) odpowiedzialn(y|a) za\b/i,'Odpowiedzialność za'],[/^współpracował(em|am) z\b/i,'Współpraca z'],[/^zajmował(em|am) się\b/i,'Zajmowanie się'],[/^pracował(em|am) (przy|nad|w)\b/i,'Praca $2']];
+const clean=t=>t.split(/[\n.;]+/).map(s=>{s=s.trim().replace(/^(i|oraz|ja)\s+/i,'').replace(/\s+/g,' ');for(const [r,v] of VERB)s=s.replace(r,v);return s}).filter(s=>s.length>3).map(cap);
+function asPrev(){const v=AS[$('#as-typ').value];$('#as-pkt').innerHTML=v[2].map((p,i)=>`<button type="button" data-i="${i}" class="${asSel.includes(i)?'on':''}">${asSel.includes(i)?'✓ ':'+ '}${esc(p)}</button>`).join('');
+ const pts=[...asSel.map(i=>v[2][i]),...clean($('#as-wlasne').value)];
+ $('#as-prev').textContent=`${$('#as-okres').value||'okres'} | ${v[1]} | ${$('#as-firma').value||'firma'}\n`+pts.map(p=>'- '+p).join('\n')}
+$('#as-typ').onchange=()=>{asSel=[0,1,2];asPrev()};['#as-okres','#as-firma','#as-wlasne'].forEach(s=>$(s).addEventListener('input',asPrev));
+$('#as-pkt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;asSel=asSel.includes(i)?asSel.filter(x=>x!==i):[...asSel,i];asPrev()};
+$('#as-ins').onclick=()=>{const t=$('#as-prev').textContent;cv.dosw=(cv.dosw?cv.dosw.trim()+'\n\n':'')+t;store.set('cv',cv);$('#cv-dosw').value=cv.dosw;cvRender();$('#as-wlasne').value='';$('#asDosw').open=false};
+$('#as-mocne').onclick=e=>{const m=e.target.dataset.m;if(!m)return;asMoc=asMoc.includes(m)?asMoc.filter(x=>x!==m):[...asMoc,m].slice(-3);$$('#as-mocne .chipb').forEach(b=>b.classList.toggle('on',asMoc.includes(b.dataset.m)))};
+$('#as-gen').onclick=()=>{const a=$('#as-pl').value,kier=$('#as-kier').value.trim()||'zarządzania',ucz=$('#as-ucz').value.trim(),cel=$('#as-cel').value;const m=asMoc.length?asMoc:['dokładność','szybka nauka'];
+ const lista=m.length>1?m.slice(0,-1).join(', ')+' i '+m[m.length-1]:m[0];
+ const t=`Student${a} ${$('#as-rok').value} roku ${kier}${ucz?' na '+ucz:''}. Moje mocne strony to ${lista}. Szukam ${cel}, gdzie wykorzystam wiedzę ze studiów w praktyce i rozwinę się zawodowo. Jestem dyspozycyjn${a||'y'} i otwart${a||'y'} na nowe wyzwania.`;
+ cv.omnie=t;store.set('cv',cv);$('#cv-omnie').value=t;cvRender();$('#asOmnie').open=false};
+asSel=[0,1,2];asPrev();
 
 /* ---------- ZLECENIE ---------- */
 function zCalc(){const b=Math.max(0,+$('#zBr').value||0),stud=$('#zStud').checked,u26=$('#z26').checked,chor=$('#zChor').checked,pit2=$('#zPit2').checked;$('#zChor').disabled=stud&&u26;
@@ -522,30 +577,80 @@ function kCalc(){const t=$('#kTxt').value;const z=[...t.replace(/\r/g,'')].lengt
 $('#kTxt').oninput=kCalc;kCalc();
 
 /* ---------- PREZENTACJE ---------- */
-const THM={neon:{n:'Neon',bg:'0b1033',ink:'f4f6ff',acc:'38e1ff',acc2:'ff4ecd',f:'Space Grotesk'},akademia:{n:'Akademia',bg:'ffffff',ink:'1b2a4a',acc:'b08d57',acc2:'dbe4f3',f:'EB Garamond'},mieta:{n:'Mięta',bg:'e9f8f2',ink:'0f3d3a',acc:'10b981',acc2:'fde68a',f:'Poppins'},koral:{n:'Rafa',bg:'0e4a5c',ink:'ffffff',acc:'ff7a59',acc2:'7fd6c8',f:'Poppins'},lawenda:{n:'Lawenda',bg:'f5f3ff',ink:'3b0764',acc:'8b5cf6',acc2:'f9a8d4',f:'Inter'},sloneczny:{n:'Słoneczny',bg:'2b2d42',ink:'f8f9fa',acc:'ffd23f',acc2:'3bceac',f:'Inter'}};
-let pr=store.get('pres',{thm:'neon'});
-const PDEMO={tyt:'Fotosynteza',aut:'Anna Kowalska, klasa 2B',txt:'# Czym jest fotosynteza?\n- Proces, w którym rośliny wytwarzają glukozę\n- Zachodzi w chloroplastach\n- Źródłem energii jest światło słoneczne\n\n# Co jest potrzebne?\n- Dwutlenek węgla z powietrza\n- Woda pobierana przez korzenie\n- Światło i chlorofil\n\n# Równanie reakcji\n- 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂\n- Produktem ubocznym jest tlen\n\n# Dlaczego to ważne?\n- Dostarcza tlenu, którym oddychamy\n- Jest podstawą łańcuchów pokarmowych\n- Pochłania CO₂ z atmosfery\n\n# Dziękuję za uwagę\nPytania?'};
+const THM={aurora:{n:'Aurora',b1:'0f0c29',b2:'302b63',ink:'ffffff',acc:'00d4ff',acc2:'ff5fa2',on:'0f0c29',f:'Space Grotesk'},lawenda:{n:'Digital Lavender',b1:'f6f2ff',b2:'e4dcff',ink:'2a1b5c',acc:'8b6cff',acc2:'ff9ecb',on:'ffffff',f:'Poppins'},brzoskwinia:{n:'Peach Fuzz',b1:'fff1ea',b2:'ffd3c2',ink:'4a2018',acc:'ff8a65',acc2:'7a4fd6',on:'ffffff',f:'Poppins'},mocha:{n:'Mocha',b1:'f6eee6',b2:'e3d2c3',ink:'3b2a20',acc:'a47864',acc2:'2f5d50',on:'ffffff',f:'Playfair Display'},kobalt:{n:'Kobalt',b1:'0a1f8f',b2:'1438ff',ink:'ffffff',acc:'ffe14d',acc2:'7ee0ff',on:'0a1f8f',f:'Space Grotesk'},kampus:{n:'Kampus',b1:'ffffff',b2:'eef2ff',ink:'14213d',acc:'ff5a36',acc2:'2541b2',on:'ffffff',f:'Poppins'},matcha:{n:'Matcha',b1:'f1f7ec',b2:'d3e6c8',ink:'1f3d2b',acc:'2f7d4f',acc2:'f2b134',on:'ffffff',f:'Poppins'},ocean:{n:'Ocean',b1:'012a3d',b2:'0a6e8a',ink:'ffffff',acc:'ffb703',acc2:'5fd4f5',on:'012a3d',f:'Inter'},zachod:{n:'Zachód',b1:'ff7e5f',b2:'6a3cf7',ink:'ffffff',acc:'ffd166',acc2:'ff4f8b',on:'2a1060',f:'Poppins'},maslo:{n:'Butter',b1:'fff8d6',b2:'ffeaa0',ink:'1d3557',acc:'1d3557',acc2:'e63946',on:'fff8d6',f:'Inter'},akademia:{n:'Akademia',b1:'fbfaf7',b2:'ece6da',ink:'1b2a4a',acc:'1b2a4a',acc2:'b08d57',on:'ffffff',f:'EB Garamond'}};
+const DECO={glow:'Światło',geo:'Kwadraty',kolo:'Koła',fale:'Fale',paski:'Paski',min:'Minimal'};
+const TRANS={fade:'Przenikanie',push:'Przesunięcie',zoom:'Przybliżenie',cover:'Wjazd z dołu',circle:'Koło',wipe:'Wymazywanie'};
+const rgba=(hx,a)=>`rgba(${parseInt(hx.slice(0,2),16)},${parseInt(hx.slice(2,4),16)},${parseInt(hx.slice(4,6),16)},${a})`;
+const dark=t=>{const v=parseInt(t.b1.slice(0,2),16)*.3+parseInt(t.b1.slice(2,4),16)*.59+parseInt(t.b1.slice(4,6),16)*.11;return v<140};
+const bgCache={};
+function slideBg(t,kind,i){const dk=pr.deco||'glow',key=t.n+dk+kind+i;if(bgCache[key])return bgCache[key];const W=1600,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),D=dark(t),big=kind==='title'||kind==='end';
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#'+t.b1);g.addColorStop(1,'#'+t.b2);x.fillStyle=g;x.fillRect(0,0,W,H);
+ const glow=(cx,cy,r,col,a)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,rgba(col,a));rg.addColorStop(1,rgba(col,0));x.fillStyle=rg;x.fillRect(0,0,W,H)};
+ const rr=(cx,cy,w,hh,r,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot||0);x.beginPath();x.roundRect(-w/2,-hh/2,w,hh,r);x.restore()};
+ const s=((i*37)%100)/100,A=D?1:.75,ox=kind==='split'?W*.38:0;
+ // lekki blask zawsze
+ glow(W*.9,H*.1,W*.35,t.acc2,(D?.35:.18)*(big?1.6:1));
+ if(dk==='glow'){glow(W*.82,H*.2,W*(big?.5:.35),t.acc2,(D?.7:.4)*(big?1:.6));glow(W*(.1+s*.3),H*1.05,W*.5,t.acc,(D?.55:.3)*(big?1:.7));if(big){x.strokeStyle=rgba(t.acc,.55);x.lineWidth=3;[.42,.3].forEach(r=>{x.beginPath();x.arc(W*.86,H*.78,H*r,0,7);x.stroke()})}}
+ if(dk==='geo'){const n=big?7:4;for(let k=0;k<n;k++){const sz=(big?220:120)-k*18,cx=W*.9-k*(big?60:40)+((k*53)%40),cy=H*(big?.72:.86)-k*(big?55:30);rr(cx,cy,sz,sz,sz*.18,.3+k*.22);if(k%2){x.fillStyle=rgba(k%3?t.acc:t.acc2,.85*A);x.fill()}else{x.strokeStyle=rgba(t.acc,.7);x.lineWidth=4;x.stroke()}}
+  x.fillStyle=rgba(t.ink,.14);for(let a=0;a<8;a++)for(let b=0;b<5;b++)if(!big||true){x.fillRect(ox+50+a*30,40+b*30,7,7)}}
+ if(dk==='kolo'){const C=big?[[.83,.68,260,t.acc],[.68,.95,150,t.acc2],[.97,.25,120,t.acc2],[.6,.18,46,t.acc]]:[[.95,.92,160,t.acc],[.84,1.02,90,t.acc2],[.97,.12,60,t.acc2]];
+  C.forEach(([cx,cy,r,col],k)=>{x.beginPath();x.arc(W*cx,H*cy,r,0,7);if(k%2===0){x.fillStyle=rgba(col,.9*A);x.fill()}else{x.strokeStyle=rgba(col,.9);x.lineWidth=6;x.stroke()}})}
+ if(dk==='fale'){[[t.acc,.85,0],[t.acc2,.7,40],[t.ink,.08,80]].forEach(([col,a,o],k)=>{x.beginPath();const base=H*(big?.74:.86)+o;x.moveTo(0,H);x.lineTo(0,base);for(let px=0;px<=W;px+=20)x.lineTo(px,base+Math.sin(px/(170+k*40)+k+s*3)*(big?38:22));x.lineTo(W,H);x.closePath();x.fillStyle=rgba(col,a*A);x.fill()})}
+ if(dk==='paski'){x.save();x.beginPath();x.rect(W*(big?.6:.78),0,W,H);x.clip();for(let k=-10;k<30;k++){x.fillStyle=rgba(k%3?t.acc:t.acc2,k%2?.0:.75*A);x.beginPath();x.moveTo(W*.5+k*60,H);x.lineTo(W*.5+k*60+30,H);x.lineTo(W*.5+k*60+30+H*.6,0);x.lineTo(W*.5+k*60+H*.6,0);x.fill()}x.restore()}
+ if(dk==='min'){x.fillStyle='#'+t.acc;x.beginPath();x.arc(W*.93,H*.12,big?22:14,0,7);x.fill();x.fillRect(W*.07,H*.94,W*.86,2)}
+ if(kind==='split'){const pg=x.createLinearGradient(0,0,0,H);pg.addColorStop(0,'#'+t.acc);pg.addColorStop(1,'#'+t.acc2);x.fillStyle=pg;
+  if(dk==='kolo'||dk==='fale'){x.beginPath();x.moveTo(0,0);x.lineTo(W*.36,0);x.bezierCurveTo(W*.42,H*.35,W*.33,H*.7,W*.39,H);x.lineTo(0,H);x.fill()}else if(dk==='geo'){x.beginPath();x.roundRect(28,28,W*.36,H-56,36);x.fill()}else x.fillRect(0,0,W*.38,H);
+  x.fillStyle=rgba(t.on,.15);for(let a=0;a<12;a++)for(let b=0;b<6;b++){x.beginPath();x.arc(48+a*44,H-280+b*44,3.5,0,7);x.fill()}}
+ if(kind==='cards'||kind==='stat'){x.fillStyle='#'+t.acc;x.fillRect(W*.07,H*.255,110,8)}
+ return bgCache[key]=c.toDataURL('image/jpeg',.9)}
+const NUM=/(\d[\d\s.,]*\s?(%|mln|mld|tys\.?|zł|€|°C|km|lat))/i;
+function layout(sl,t,i,first){const D=dark(t),card=D?rgba('ffffff',.09):rgba(t.ink,.05);const it=[];
+ if(first){it.push({x:.07,y:.3,w:.72,h:.34,s:7.2,b:1,c:t.ink,txt:sl.t,cls:'bot',lh:1.02});if(sl.b[0])it.push({x:.07,y:.67,w:.6,h:.1,s:2.3,c:t.ink,txt:sl.b[0],o:.85});return{kind:'title',it}}
+ if(/dzięk|pytania|koniec|kontakt/i.test(sl.t)&&sl.b.length<=2){it.push({x:.1,y:.3,w:.8,h:.25,s:7,b:1,c:t.ink,txt:sl.t,cls:'mid',al:'center'});if(sl.b.length)it.push({x:.1,y:.58,w:.8,h:.1,s:2.6,c:t.ink,txt:sl.b.join(' '),al:'center',o:.85});return{kind:'end',it}}
+ const m=sl.b.join(' ').match(NUM);
+ if(m&&sl.b.length<=3){it.push({x:.07,y:.1,w:.86,h:.13,s:3.6,b:1,c:t.ink,txt:sl.t});it.push({x:.07,y:.28,w:.86,h:.34,s:15,b:1,c:t.acc==t.ink?t.acc2:t.acc,txt:m[1].trim(),cls:'mid',lh:1});it.push({x:.07,y:.66,w:.7,h:.24,s:2.3,c:t.ink,txt:sl.b.join(' ').replace(m[1],'').replace(/^\s*[-–:]\s*/,'')||'',o:.9});return{kind:'stat',it}}
+ if(sl.b.length&&sl.b.length<=3&&sl.b.every(x=>x.length<90)){it.push({x:.07,y:.1,w:.86,h:.14,s:4.6,b:1,c:t.ink,txt:sl.t});const n=sl.b.length,gw=.86,gap=.025,w=(gw-gap*(n-1))/n;
+  sl.b.forEach((bb,k)=>{const x0=.07+k*(w+gap);it.push({sh:1,x:x0,y:.36,w,h:.48,fill:card,line:rgba(t.acc,.5)});it.push({sh:1,x:x0+.025,y:.42,w:.05,h:.012,fill:'#'+t.acc});it.push({x:x0+.025,y:.46,w:w-.05,h:.34,s:n<3?2.6:2.2,c:t.ink,txt:bb})});return{kind:'cards',it}}
+ it.push({x:.05,y:.1,w:.28,h:.75,s:4.2,b:1,c:t.on,txt:sl.t,cls:'mid'});it.push({x:.43,y:.12,w:.5,h:.76,s:sl.b.length>5?2:2.35,c:t.ink,ul:sl.b,cls:'mid'});return{kind:'split',it}}
+let pr=store.get('pres2',{thm:'aurora'});if(!THM[pr.thm])pr.thm='aurora';
+pr.deco=pr.deco||'glow';
+const PDEMO={tyt:'Fotosynteza',aut:'Anna Kowalska, klasa 2B',txt:'# Czym jest fotosynteza?\n- Rośliny zamieniają światło w energię chemiczną\n- Zachodzi w chloroplastach\n- Daje tlen, którym oddychamy\n\n# Co jest potrzebne?\n- Dwutlenek węgla pobierany z powietrza przez aparaty szparkowe\n- Woda transportowana z korzeni do liści\n- Światło słoneczne pochłaniane przez chlorofil\n- Odpowiednia temperatura, zwykle 20–30 °C\n\n# Ile tlenu dają oceany?\n- Około 50% tlenu na Ziemi produkuje fitoplankton w oceanach\n\n# Równanie reakcji\n- 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂\n- Energia światła zostaje zmagazynowana w glukozie\n\n# Dziękuję za uwagę\nPytania?'};
 const pParse=()=>{const out=[];let cur=null;($('#pTxt').value||'').split('\n').forEach(l=>{const t=l.trim();if(t.startsWith('#')){cur={t:t.replace(/^#+\s*/,''),b:[]};out.push(cur)}else if(t&&cur)cur.b.push(t.replace(/^[-•*]\s*/,''))});return out};
-const pVars=k=>{const t=THM[k];return `--sbg:#${t.bg};--sink:#${t.ink};--sacc:#${t.acc};--sacc2:#${t.acc2};--sf:'${t.f}',sans-serif`};
-function pSlidesHTML(){const k=pr.thm,sl=pParse(),v=pVars(k);const end=s=>/dzięk|pytania|koniec/i.test(s.t)&&s.b.length<=2;
- let h=`<div class="sl tit" style="${v}"><div class="blob2"></div><div class="blob"></div><h3>${esc($('#pTyt').value||'Tytuł prezentacji')}</h3><p>${esc($('#pAut').value)}</p></div>`;
- sl.forEach((s,i)=>{h+=end(s)?`<div class="sl tit" style="${v}"><div class="blob2"></div><div class="blob"></div><h3>${esc(s.t)}</h3><p>${esc(s.b.join(' '))}</p></div>`:`<div class="sl" style="${v}"><div class="bar"></div><h3>${esc(s.t)}</h3><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="n">${i+2}</div></div>`});return h}
-function pRender(){pr.tyt=$('#pTyt').value;pr.aut=$('#pAut').value;pr.txt=$('#pTxt').value;store.set('pres',pr);$('#pPrev').innerHTML=pSlidesHTML();
- $('#pThm').innerHTML=Object.entries(THM).map(([k,t])=>`<button data-k="${k}" class="${k===pr.thm?'on':''}" style="background:#${t.bg};color:#${t.ink};box-shadow:inset 0 -6px 0 #${t.acc}">${t.n}</button>`).join('')}
+const allSlides=()=>[{t:$('#pTyt').value||'Tytuł prezentacji',b:[$('#pAut').value].filter(Boolean),first:1},...pParse()];
+function slideHTML(t,sl,i){const L=layout(sl,t,i,sl.first);const bg=slideBg(t,L.kind,i);
+ return `<div class="sl" style="background-image:url(${bg});font-family:'${t.f}',sans-serif">`+L.it.map(e=>{const pos=`left:${e.x*100}%;top:${e.y*100}%;width:${e.w*100}%;height:${e.h*100}%`;
+  if(e.sh)return `<div class="sh" style="${pos};background:${e.fill};${e.line?`border:1px solid ${e.line};`:''}border-radius:${e.h>.1?'2cqw':'0'}"></div>`;
+  return `<div class="it ${e.cls||''}" style="${pos};font-size:${e.s}cqw;font-weight:${e.b?700:400};color:#${e.c};text-align:${e.al||'left'};opacity:${e.o||1};line-height:${e.lh||1.18}">${e.ul?`<ul>${e.ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<div>${esc(e.txt)}</div>`}</div>`}).join('')+(sl.first||L.kind==='end'?'':`<div class="it" style="right:3%;bottom:3%;font-size:1.6cqw;color:#${L.kind==='split'?t.on:t.ink};opacity:.6">${i+1}</div>`)+'</div>'}
+function pSlidesHTML(){const t=THM[pr.thm];return allSlides().map((s,i)=>slideHTML(t,s,i)).join('')}
+
+function pRender(){pr.tyt=$('#pTyt').value;pr.aut=$('#pAut').value;pr.txt=$('#pTxt').value;store.set('pres2',pr);$('#pPrev').innerHTML=pSlidesHTML();
+ $('#pDeco').innerHTML=Object.entries(DECO).map(([k,v])=>`<button class="chipb ${k===(pr.deco||'glow')?'on':''}" data-d="${k}">${v}</button>`).join('');
+ $('#pThm').innerHTML=Object.entries(THM).map(([k,t])=>`<button data-k="${k}" class="${k===pr.thm?'on':''}" style="background:linear-gradient(135deg,#${t.b1},#${t.b2});color:#${t.ink};box-shadow:inset 0 -6px 0 #${t.acc}">${t.n}</button>`).join('')}
 $('#pTyt').value=pr.tyt??'';$('#pAut').value=pr.aut??'';$('#pTxt').value=pr.txt??'';if(!pr.txt){$('#pTyt').value=PDEMO.tyt;$('#pAut').value=PDEMO.aut;$('#pTxt').value=PDEMO.txt}
 ['#pTyt','#pAut','#pTxt'].forEach(s=>$(s).addEventListener('input',pRender));
+$('#pDeco').onclick=e=>{const k=e.target.dataset.d;if(k){pr.deco=k;pRender()}};
+$('#pTr').innerHTML=Object.entries(TRANS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('#pTr').value=pr.tr||'fade';$('#pTr').onchange=e=>{pr.tr=e.target.value;store.set('pres2',pr)};
+$('#pShow').onclick=()=>{const t=THM[pr.thm],all=allSlides();let k=0;const box=document.createElement('div');box.id='show';box.tabIndex=0;document.body.appendChild(box);
+ const go=d=>{const n=k+d;if(n<0)return;if(n>=all.length)return close();const old=box.querySelector('.sl');box.insertAdjacentHTML('beforeend',slideHTML(t,all[n],n));const nw=box.lastElementChild;nw.classList.add('in');const tr=pr.tr||'fade';
+  if(old&&d!==0){nw.style.animation=`t-${tr} .75s cubic-bezier(.2,.8,.2,1) both`;if(tr==='push')old.style.animation='t-pushout .75s cubic-bezier(.2,.8,.2,1) both';setTimeout(()=>old.remove(),760)}else if(old)old.remove();k=n};
+ const key=e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1)}else if(e.key==='Escape')close()};
+ const close=()=>{removeEventListener('keydown',key);box.remove();try{document.fullscreenElement&&document.exitFullscreen()}catch{}};
+ addEventListener('keydown',key);box.onclick=e=>go(e.clientX<innerWidth/4?-1:1);box.insertAdjacentHTML('beforeend','<div class="hint">← → aby przełączać, Esc aby wyjść</div>');go(0);try{box.requestFullscreen&&box.requestFullscreen().catch(()=>{})}catch{}};
 $('#pThm').onclick=e=>{const k=e.target.dataset.k;if(k){pr.thm=k;pRender()}};
 $('#pDemo').onclick=()=>{$('#pTyt').value=PDEMO.tyt;$('#pAut').value=PDEMO.aut;$('#pTxt').value=PDEMO.txt;pRender()};
 $('#pPdf').onclick=()=>{let d=$('#printSlides');if(!d){d=document.createElement('div');d.id='printSlides';document.body.appendChild(d)}d.innerHTML=pSlidesHTML();printAs('pslides')};
 let pxP;const loadPptx=()=>pxP||(pxP=new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js';s.onload=r;s.onerror=j;document.head.appendChild(s)}));
-$('#pPptx').onclick=async()=>{const S=t=>$('#pSt').textContent=t;S('Przygotowuję plik…');try{await loadPptx();const t=THM[pr.thm],p=new PptxGenJS();p.layout='LAYOUT_WIDE';const F=t.f;
- const tit=(a,b)=>{const s=p.addSlide();s.background={color:t.bg};s.addShape(p.ShapeType.ellipse,{x:9.4,y:3.6,w:6,h:6,fill:{color:t.acc},line:{color:t.acc}});s.addShape(p.ShapeType.ellipse,{x:-0.8,y:-0.9,w:2.6,h:2.6,fill:{color:t.acc2},line:{color:t.acc2}});s.addText(a,{x:1,y:2.3,w:11.3,h:1.6,fontFace:F,fontSize:48,bold:true,color:t.ink,align:'center'});if(b)s.addText(b,{x:1,y:3.9,w:11.3,h:0.8,fontFace:F,fontSize:22,color:t.ink,align:'center',transparency:15})};
- tit($('#pTyt').value||'Prezentacja',$('#pAut').value);
- pParse().forEach((sl,i)=>{if(/dzięk|pytania|koniec/i.test(sl.t)&&sl.b.length<=2)return tit(sl.t,sl.b.join(' '));const s=p.addSlide();s.background={color:t.bg};s.addShape(p.ShapeType.rect,{x:0,y:0,w:0.28,h:7.5,fill:{color:t.acc},line:{color:t.acc}});
-  s.addText(sl.t,{x:0.9,y:0.5,w:11.6,h:1.1,fontFace:F,fontSize:34,bold:true,color:t.ink});
-  if(sl.b.length)s.addText(sl.b.map(x=>({text:x,options:{bullet:{code:'25CF'},color:t.ink,breakLine:true}})),{x:0.9,y:1.9,w:11.6,h:5,fontFace:F,fontSize:22,color:t.ink,valign:'top',paraSpaceAfter:12});
-  s.addText(String(i+2),{x:12.2,y:6.9,w:0.8,h:0.4,fontSize:12,color:t.ink,align:'right',transparency:40})});
- const name=($('#pTyt').value||'prezentacja').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'prezentacja';const blob=await p.write({outputType:'blob'});dl(blob,name+'.pptx');S('Gotowe. Plik PowerPoint został pobrany.')}catch(e){S('Błąd: '+(e.message||e))}};
+$('#pPptx').onclick=async()=>{const S=t=>$('#pSt').textContent=t;S('Przygotowuję plik…');try{await loadPptx();const t=THM[pr.thm],p=new PptxGenJS();p.layout='LAYOUT_WIDE';const W=13.333,H=7.5,PT=W*72/100;
+ const col=c=>{if(c.startsWith('#'))return{color:c.slice(1),transparency:0};const m=c.match(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/);return{color:[m[1],m[2],m[3]].map(v=>(+v).toString(16).padStart(2,'0')).join(''),transparency:Math.round((1-m[4])*100)}};
+ allSlides().forEach((sl,i)=>{const L=layout(sl,t,i,sl.first);const s=p.addSlide();s.background={data:slideBg(t,L.kind,i).slice(5)};
+  L.it.forEach(e=>{const o={x:e.x*W,y:e.y*H,w:e.w*W,h:e.h*H};
+   if(e.sh){const f=col(e.fill);s.addShape(e.h>.1?p.ShapeType.roundRect:p.ShapeType.rect,{...o,rectRadius:.18,fill:f,line:e.line?{...col(e.line),width:.75}:{type:'none'}});return}
+   const base={...o,fontFace:t.f,fontSize:Math.round(e.s*PT),bold:!!e.b,color:e.c,align:e.al||'left',valign:e.cls==='mid'?'middle':e.cls==='bot'?'bottom':'top',transparency:e.o?Math.round((1-e.o)*100):0,margin:0};
+   if(e.ul)s.addText(e.ul.map(x=>({text:x,options:{bullet:{code:'25CF'},breakLine:true}})),{...base,paraSpaceAfter:Math.round(e.s*PT*.5)});else s.addText(e.txt,base)});
+  if(!sl.first&&L.kind!=='end')s.addText(String(i+1),{x:W-1.2,y:H-.6,w:.8,h:.35,fontSize:11,color:L.kind==='split'?t.on:t.ink,align:'right',transparency:40})});
+ const name=($('#pTyt').value||'prezentacja').replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'prezentacja';let blob=await p.write({outputType:'blob'});const TX={fade:'<p:fade/>',push:'<p:push dir="l"/>',zoom:'<p:zoom/>',cover:'<p:cover dir="u"/>',circle:'<p:circle/>',wipe:'<p:wipe dir="l"/>'}[pr.tr||'fade'];
+ try{const z=await JSZip.loadAsync(blob);for(const f of Object.keys(z.files).filter(f=>/^ppt\/slides\/slide\d+\.xml$/.test(f))){let xml=await z.file(f).async('string');if(!xml.includes('<p:transition'))xml=xml.replace(/<p:timing|<\/p:sld>/,m=>`<p:transition spd="med">${TX}</p:transition>`+m);z.file(f,xml)}blob=await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})}catch(e){}
+ dl(blob,name+'.pptx');S('Gotowe. Plik PowerPoint został pobrany.')}catch(e){S('Błąd: '+(e.message||e))}};
 pRender();
 
 /* ---------- UNIWERSALNE POLE: rozpoznanie typu pliku ---------- */
