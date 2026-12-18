@@ -42,3 +42,6 @@ cv dla studenta medycyny – praktyki wakacyjne i staże|szablony-cv
 cv dla studenta marketingu – portfolio i umiejętności|szablony-cv
 klauzula rodo w liście motywacyjnym – czy jest potrzebna|generator-cv
 jak obliczyć średnią na świadectwie i dyplomie|kalkulator-sredniej
+zdjęcie do cv – jakie wybrać i jak przyciąć|zdjecie-do-legitymacji
+cv po angielsku dla studenta – wzór i słownictwo|szablony-cv
+jak scalić skany dokumentów w jeden pdf do wniosku|polacz-pdf
