@@ -45,3 +45,23 @@ jak obliczyć średnią na świadectwie i dyplomie|kalkulator-sredniej
 zdjęcie do cv – jakie wybrać i jak przyciąć|zdjecie-do-legitymacji
 cv po angielsku dla studenta – wzór i słownictwo|szablony-cv
 jak scalić skany dokumentów w jeden pdf do wniosku|polacz-pdf
+przypisy w wordzie – jak wstawić przypis dolny|generator-bibliografii
+spis treści w wordzie – automatyczny spis krok po kroku|word-na-pdf
+streszczenie pracy licencjackiej – jak napisać abstrakt|licznik-znakow
+zdjęcie do dowodu osobistego – wymagania i jak zrobić samemu|zdjecie-do-legitymacji
+pytania na obronę pracy licencjackiej – jak się przygotować|generator-prezentacji
+jak napisać wstęp do pracy licencjackiej – przykład|licznik-znakow
+jak napisać zakończenie pracy licencjackiej – wnioski|licznik-znakow
+zdjęcie do paszportu – wymagania i wymiary|zdjecie-do-legitymacji
+jak cytować stronę internetową w pracy – przypis i bibliografia|generator-bibliografii
+jak cytować ustawę w przypisie i bibliografii|generator-bibliografii
+ile slajdów na prezentację 10 minut – zasady|generator-prezentacji
+jak zrobić prezentację na zaliczenie w grupie|generator-prezentacji
+jak zrobić skan dokumentu telefonem i zapisać jako pdf|jpg-na-pdf
+jak zabezpieczyć pdf przed edycją a jak edytować w wordzie|pdf-na-word
+jak wysłać duży plik pdf mailem – limity poczty|kompresja-pdf
+jak obliczyć średnią z ocen w usos – średnia arytmetyczna i ważona|kalkulator-sredniej
+erasmus – ile pieniędzy potrzeba na miesiąc za granicą|kalkulator-erasmus
+cv w języku niemieckim dla studenta – lebenslauf wzór|szablony-cv
+umiejętności miękkie w cv studenta – przykłady|generator-cv
+jak zapisać zdjęcie z iphone jako jpg zamiast heic|heic-na-jpg
