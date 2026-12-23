@@ -86,3 +86,8 @@ cytowanie za – jak zapisać źródło pośrednie w przypisie|generator-bibliog
 jak wysłać cv w pdf – nazwa pliku i rozmiar|generator-cv
 zdjęcie do mlegitymacji – jak przesłać i jakie wymagania|zdjecie-do-legitymacji
 jak zmniejszyć zdjęcie do 100 kb|kompresja-zdjec
+staż dla studenta – jak znaleźć płatny staż|generator-cv
+startup na studiach – jak zacząć|generator-prezentacji
+gdzie pracują absolwenci po studiach|szablony-cv
+jak szybko zarobić pieniądze jako student|kalkulator-umowy-zlecenie
+programy wymiany międzynarodowej dla studentów|kalkulator-erasmus
