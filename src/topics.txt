@@ -65,3 +65,24 @@ erasmus – ile pieniędzy potrzeba na miesiąc za granicą|kalkulator-erasmus
 cv w języku niemieckim dla studenta – lebenslauf wzór|szablony-cv
 umiejętności miękkie w cv studenta – przykłady|generator-cv
 jak zapisać zdjęcie z iphone jako jpg zamiast heic|heic-na-jpg
+jak policzyć znaki w wordzie i google docs – ze spacjami|licznik-znakow
+jak podzielić pdf na kilka plików – każda strona osobno|podziel-pdf
+jak zmniejszyć pdf na telefonie – android i iphone|kompresja-pdf
+cv dla studenta informatyki – projekty i github|szablony-cv
+bibliografia w wordzie automatycznie – jak zrobić krok po kroku|generator-bibliografii
+student po 26 roku życia na umowie zlecenie – składki zus|kalkulator-umowy-zlecenie
+jak zmniejszyć rozmiar zdjęcia na iphone|kompresja-zdjec
+heic na jpg na macu – jak zamienić zdjęcia|heic-na-jpg
+jak zamienić jpg na pdf na komputerze – windows i mac|jpg-na-pdf
+jak edytować pdf na telefonie|pdf-na-word
+jak zapisać word jako pdf bez utraty formatowania|word-na-pdf
+jak połączyć pdf na macu – podgląd i online|polacz-pdf
+jak opisać zainteresowania w cv – przykłady|generator-cv
+jak zacząć prezentację – pierwsze zdanie i przykłady|generator-prezentacji
+erasmus blended intensive programme – krótki wyjazd|kalkulator-erasmus
+skala ocen na studiach – co oznacza 3,5 i 4,5|kalkulator-sredniej
+jak napisać esej na studia – struktura i liczba znaków|licznik-znakow
+cytowanie za – jak zapisać źródło pośrednie w przypisie|generator-bibliografii
+jak wysłać cv w pdf – nazwa pliku i rozmiar|generator-cv
+zdjęcie do mlegitymacji – jak przesłać i jakie wymagania|zdjecie-do-legitymacji
+jak zmniejszyć zdjęcie do 100 kb|kompresja-zdjec
