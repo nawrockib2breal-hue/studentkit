@@ -91,3 +91,24 @@ startup na studiach – jak zacząć|generator-prezentacji
 gdzie pracują absolwenci po studiach|szablony-cv
 jak szybko zarobić pieniądze jako student|kalkulator-umowy-zlecenie
 programy wymiany międzynarodowej dla studentów|kalkulator-erasmus
+numeracja stron w wordzie od 3 strony|word-na-pdf
+jak zakończyć prezentację – ostatni slajd|generator-prezentacji
+heic na pdf – zdjęcie z iphone jako pdf|jpg-na-pdf
+student na umowie zlecenie a pit – pit-11 i zwrot podatku|kalkulator-umowy-zlecenie
+list motywacyjny na erasmusa – wzór|kalkulator-erasmus
+jak zrobić przypis w google docs|generator-bibliografii
+bibliografia w google docs – jak zrobić|generator-bibliografii
+jak napisać konspekt pracy magisterskiej|licznik-znakow
+jak napisać rozdział teoretyczny pracy magisterskiej|licznik-znakow
+jak sprawdzić plagiat w pracy licencjackiej – jsa|licznik-znakow
+ile trwa obrona pracy magisterskiej – przebieg|generator-prezentacji
+jak połączyć pliki word w jeden dokument|word-na-pdf
+jak zmniejszyć rozmiar pliku word ze zdjęciami|word-na-pdf
+spis tabel i rysunków w wordzie – jak zrobić|word-na-pdf
+jak obliczyć średnią ocen w excelu|kalkulator-sredniej
+cv dla studenta ekonomii – co wpisać|szablony-cv
+cv dla studenta psychologii – praktyki i wolontariat|szablony-cv
+cv europass dla studenta – czy warto|generator-cv
+styl harvardzki – jak cytować w tekście|generator-bibliografii
+jak zapisać pdf jako jpg na iphone|pdf-na-jpg
+jak wysłać zdjęcia w pdf mailem z telefonu|jpg-na-pdf
