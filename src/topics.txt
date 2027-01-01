@@ -115,3 +115,23 @@ jak wysłać zdjęcia w pdf mailem z telefonu|jpg-na-pdf
 heic na jpg na androidzie – jak otworzyć zdjęcie z iphone|heic-na-jpg
 prezentacja na konferencję naukową – jak przygotować referat|generator-prezentacji
 jak napisać metodologię w pracy magisterskiej|licznik-znakow
+jak napisać sprawozdanie z praktyk studenckich|licznik-znakow
+jak cytować książkę w bibliografii – wzór|generator-bibliografii
+cv dla studenta pielęgniarstwa – praktyki i umiejętności|szablony-cv
+prezentacja o sobie – jak zrobić na zajęcia|generator-prezentacji
+jak napisać recenzję książki na studia|licznik-znakow
+jak cytować artykuł naukowy z czasopisma – wzór|generator-bibliografii
+jak zrobić przypis do rozdziału w pracy zbiorowej|generator-bibliografii
+jak napisać referat na studia – struktura|licznik-znakow
+jak napisać cele i hipotezy pracy magisterskiej|licznik-znakow
+jak napisać podsumowanie zawodowe w cv studenta|generator-cv
+cv dla studenta filologii angielskiej – tłumaczenia i języki|szablony-cv
+cv dla studenta budownictwa – praktyki i programy|szablony-cv
+prezentacja na rozmowę kwalifikacyjną – jak przygotować|generator-prezentacji
+jak zmniejszyć rozmiar prezentacji powerpoint|generator-prezentacji
+word na jpg – jak zapisać stronę dokumentu jako obraz|word-na-pdf
+zdjęcie do prawa jazdy – wymagania|zdjecie-do-legitymacji
+erasmus kryteria rekrutacji – jak zwiększyć szanse|kalkulator-erasmus
+umowa zlecenie student – ile godzin można pracować|kalkulator-umowy-zlecenie
+jak obliczyć średnią potrzebną do stypendium|kalkulator-sredniej
+jak zamienić zdjęcie na pdf na iphone|jpg-na-pdf
